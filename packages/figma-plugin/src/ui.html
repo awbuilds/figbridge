@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; connect-src 'none'; font-src 'none'; base-uri 'none'; form-action 'none'"
+    />
+    <title>FigBridge</title>
+    <style>
+      __FIGBRIDGE_CSS__
+    </style>
+  </head>
+  <body>
+    <div class="app">
+      <header class="header">
+        <div class="brand">
+          <span class="dot" id="status-dot" aria-hidden="true"></span>
+          <span class="brand-name">FigBridge</span>
+          <span class="version" id="plugin-version"></span>
+        </div>
+        <div class="status" id="status-label" role="status" aria-live="polite">Starting…</div>
+        <div class="document" id="document-line"></div>
+      </header>
+
+      <section class="banner hidden" id="banner" aria-live="polite">
+        <p id="banner-text"></p>
+      </section>
+
+      <section class="card">
+        <h2>Connection</h2>
+        <label for="server-url">Server URL</label>
+        <input
+          id="server-url"
+          type="text"
+          spellcheck="false"
+          autocomplete="off"
+          placeholder="http://localhost:3846"
+        />
+        <div class="pairing-fields" id="pairing-fields">
+          <label for="pair-code">Pairing code</label>
+          <input
+            id="pair-code"
+            type="text"
+            spellcheck="false"
+            autocomplete="off"
+            maxlength="64"
+            placeholder="Code from figbridge connect"
+          />
+          <div class="row">
+            <button id="pair" class="primary" type="button">Pair</button>
+            <button id="retry" type="button">Retry</button>
+          </div>
+        </div>
+        <div class="row">
+          <button id="disconnect" class="ghost" type="button">Disconnect</button>
+          <button id="forget" class="ghost" type="button">Forget device</button>
+          <button id="clear-session" class="ghost" type="button">Clear local session</button>
+        </div>
+        <p class="meta" id="server-meta"></p>
+      </section>
+
+      <section class="card">
+        <h2>Document</h2>
+        <div class="kv"><span>Page</span><span id="current-page">—</span></div>
+        <div class="kv"><span>Selection</span><span id="selection-count">0 nodes</span></div>
+        <ul class="names" id="selection-names"></ul>
+      </section>
+
+      <section class="card">
+        <h2>Activity</h2>
+        <div class="kv stack"><span>Last request</span><span id="last-request">—</span></div>
+        <div class="kv stack"><span>Active job</span><span id="active-job">Idle</span></div>
+        <div class="kv"><span>Completed</span><span id="progress-completed">0</span></div>
+        <div class="kv"><span>Failed</span><span id="progress-failed">0</span></div>
+        <div class="kv"><span>Cancelled</span><span id="progress-cancelled">0</span></div>
+        <div class="row">
+          <button id="cancel" class="danger" type="button" disabled>Cancel operation</button>
+        </div>
+      </section>
+
+      <section class="card">
+        <h2>Diagnostics</h2>
+        <div class="row">
+          <button id="copy-diagnostics" class="ghost" type="button">Copy diagnostics</button>
+          <span class="meta" id="copy-status"></span>
+        </div>
+        <textarea
+          id="diagnostics"
+          rows="5"
+          readonly
+          spellcheck="false"
+          placeholder="Click Copy diagnostics to prepare a redacted report."
+        ></textarea>
+      </section>
+
+      <footer class="footer">
+        <span id="server-version"></span>
+        <span id="protocol-line"></span>
+      </footer>
+    </div>
+    <script>
+      __FIGBRIDGE_UI_JS__;
+    </script>
+  </body>
+</html>

@@ -1,0 +1,14 @@
+{
+  "name": "FigBridge — Local",
+  "id": "figbridge-local-dev",
+  "api": "1.0.0",
+  "main": "dist/main.js",
+  "ui": "dist/ui.html",
+  "editorType": ["figma"],
+  "documentAccess": "dynamic-page",
+  "networkAccess": {
+    "allowedDomains": ["none"],
+    "devAllowedDomains": ["http://localhost:3846"],
+    "reasoning": "FigBridge connects only to the user's local bridge on localhost:3846 during development."
+  }
+}

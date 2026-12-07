@@ -3,11 +3,12 @@
 ## Current state
 
 - Date: 2026-12-07
-- Branch: `dev` (pushed). `main` holds the bootstrap commit and is protected.
+- Branch: `main` at `f19b360` (PR #1 squash-merged). `dev` holds the same history plus the
+  pre-merge commits.
 - Version: 0.0.1 (developer preview)
-- Release state: PR #1 (`dev` → `main`) is open; `gate`, CodeQL, dependency review and
-  Windows/Linux/macOS verify jobs pass on head `143f962`. Awaiting explicit owner approval to
-  merge, then tag `v0.0.1` and publish the GitHub release.
+- Release state: **v0.0.1 is published** — <https://github.com/awbuilds/figbridge/releases/tag/v0.0.1>.
+  Assets: `figbridge-plugin-v0.0.1.zip` (246,146 bytes) and a corrected `SHA256SUMS.txt`.
+  GitHub Pages is live at <https://awbuilds.github.io/figbridge/> (HTTP 200).
 - Live Figma validation: **partially run** on 2026-12-07 against Figma Desktop 126.12.8 on
   macOS 27.2.1. Core reads, one screen export, tokens, offline reads and the 280-screen batch
   passed. Cancellation and an OpenCode implementation run remain pending.
@@ -140,9 +141,6 @@ Independent reviewer and security audits completed. Findings were fixed and regr
 
 ## Pending
 
-- Merge PR #1 when the owner explicitly approves (do not auto-merge).
-- Tag `v0.0.1` on `main`, push the tag, publish the GitHub release and verify the plugin zip,
-  checksums, Pages deployment and live URLs.
 - Exercise cancellation (`IT-11`) and a larger cancel/resume test.
 - Run one agent implementation from exported files only and reference the output.
 - Manual Windows Figma Desktop run (CI builds and tests pass on Windows).
@@ -162,6 +160,7 @@ Independent reviewer and security audits completed. Findings were fixed and regr
 
 ## Next recommended action
 
-Ask the owner to approve merging PR #1. After the merge, tag `v0.0.1` on `main`, push the tag,
-watch the release workflow, then verify the GitHub release assets, Pages deployment and the
-documented URLs. Keep the live Figma server/plugin session open during any further validation.
+Run the cancellation test and one agent implementation from exported files. Review the
+Dependabot PRs; the development-group bump (PR #7) currently fails CI and needs investigation
+before merge. The release workflow fix in PR #9 should land before the next tag. Keep the live
+Figma server/plugin session open during further validation.

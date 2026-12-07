@@ -1,0 +1,40 @@
+# dependencies
+node_modules/
+.pnpm-store/
+
+# builds
+dist/
+*.tsbuildinfo
+website/dist/
+website/.astro/
+packages/*/dist/
+
+# tests
+coverage/
+.nyc_output/
+test-results/
+
+# local data
+.figbridge/
+designs/
+*.log
+tmp/
+temp/
+
+# environment and secrets
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# editors / OS
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/*
+!.vscode/extensions.json
+!.vscode/settings.json
+
+# generated docs copies
+website/src/content/docs/

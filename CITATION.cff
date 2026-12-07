@@ -1,0 +1,19 @@
+cff-version: 1.2.0
+message: "If you use FigBridge in research or a published project, cite it as below."
+title: FigBridge
+abstract: "A local-first, read-only bridge that lets AI coding agents read Figma Desktop designs through the official Figma Plugin API, without MCP, the Figma REST API, personal access tokens, or cloud services."
+type: software
+authors:
+  - name: "AW Builds"
+version: "0.0.1"
+date-released: "2026-12-07"
+license: AGPL-3.0-only
+repository-code: "https://github.com/awbuilds/figbridge"
+url: "https://awbuilds.github.io/figbridge/"
+keywords:
+  - figma
+  - design-to-code
+  - local-first
+  - ai-agents
+  - developer-tools
+  - plugin-api

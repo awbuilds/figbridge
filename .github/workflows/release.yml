@@ -48,8 +48,8 @@ jobs:
           else
             cp README.md "${OUT}/README.md"
           fi
-          (cd release && zip -r "figbridge-plugin-v${VERSION}.zip" "figbridge-plugin-v${VERSION}")
-          sha256sum release/*.zip > release/SHA256SUMS.txt
+          (cd release && zip -r "figbridge-plugin-v${VERSION}.zip" "figbridge-plugin-v${VERSION}" -x "*.tsbuildinfo")
+          (cd release && sha256sum ./*.zip > SHA256SUMS.txt)
           cat release/SHA256SUMS.txt
 
       - name: Create release notes

@@ -1,0 +1,284 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>FigBridge — social card</title>
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+      html,
+      body {
+        width: 1200px;
+        height: 630px;
+        margin: 0;
+        overflow: hidden;
+      }
+      body {
+        background: #f2eee3;
+        color: #121711;
+        font-family: -apple-system, "Segoe UI", Helvetica, Arial, sans-serif;
+        -webkit-font-smoothing: antialiased;
+      }
+      .canvas {
+        width: 1200px;
+        height: 630px;
+        padding: 30px;
+        background-image:
+          linear-gradient(rgba(18, 23, 17, 0.06) 1px, transparent 1px),
+          linear-gradient(90deg, rgba(18, 23, 17, 0.06) 1px, transparent 1px);
+        background-size: 48px 48px;
+      }
+      .frame {
+        width: 100%;
+        height: 100%;
+        border: 1px solid #9e9580;
+        background: #f2eee3;
+        padding: 28px 38px 24px;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        position: relative;
+      }
+      .frame::before {
+        content: "";
+        position: absolute;
+        top: -1px;
+        left: -1px;
+        width: 10px;
+        height: 10px;
+        border-top: 3px solid #b23c19;
+        border-left: 3px solid #b23c19;
+      }
+      header,
+      footer {
+        display: flex;
+        justify-content: space-between;
+        align-items: baseline;
+        font-family: Menlo, monospace;
+        font-size: 12px;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+        color: #5f665b;
+      }
+      header {
+        padding-bottom: 16px;
+        border-bottom: 1px solid #cfc7b5;
+      }
+      header strong {
+        color: #121711;
+        font-weight: 700;
+      }
+      header .signal {
+        color: #b23c19;
+      }
+      main {
+        display: grid;
+        grid-template-columns: 1.16fr 0.84fr;
+        gap: 34px;
+        align-items: center;
+        padding: 18px 0;
+      }
+      .kicker {
+        margin: 0 0 18px;
+        font-family: Menlo, monospace;
+        font-size: 11px;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+        color: #b23c19;
+      }
+      h1 {
+        margin: 0;
+        font-family: "Iowan Old Style", Palatino, Georgia, serif;
+        font-size: 66px;
+        line-height: 0.98;
+        letter-spacing: -0.038em;
+        font-weight: 400;
+      }
+      h1 em {
+        color: #b23c19;
+        font-style: italic;
+      }
+      .sub {
+        margin: 20px 0 0;
+        max-width: 560px;
+        font-size: 19px;
+        line-height: 1.45;
+        color: #4d544a;
+      }
+      .chips {
+        display: flex;
+        gap: 8px;
+        margin-top: 26px;
+      }
+      .chips span {
+        border: 1px solid #9e9580;
+        padding: 5px 9px;
+        font-family: Menlo, monospace;
+        font-size: 10px;
+        letter-spacing: 0.1em;
+        color: #4d544a;
+      }
+      .chips span:first-child {
+        border-color: #b23c19;
+        color: #b23c19;
+      }
+      .diagram {
+        width: 100%;
+        height: auto;
+      }
+      footer {
+        padding-top: 14px;
+        border-top: 1px solid #cfc7b5;
+        font-size: 10.5px;
+      }
+      footer .url {
+        color: #121711;
+        letter-spacing: 0.04em;
+        text-transform: none;
+        font-size: 12px;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="canvas">
+      <div class="frame">
+        <header>
+          <span
+            ><strong>FigBridge</strong> <span class="signal">/</span> developer preview 0.0.1</span
+          >
+          <span>protocol v1 · local-only</span>
+        </header>
+
+        <main>
+          <div>
+            <p class="kicker">Local-first · read-only · no MCP</p>
+            <h1>Your Figma designs,<br /><em>on your machine.</em></h1>
+            <p class="sub">
+              A bridge from Figma Desktop to your coding agent. Official Plugin API, loopback
+              server, ordinary files — and no design data leaving the machine.
+            </p>
+            <div class="chips">
+              <span>No MCP</span><span>No REST token</span><span>No cloud</span>
+            </div>
+          </div>
+
+          <svg
+            class="diagram"
+            viewBox="0 0 430 360"
+            fill="none"
+            xmlns="http://www.w3.org/2000/svg"
+            aria-hidden="true"
+          >
+            <rect x="14" y="24" width="402" height="76" fill="#FBF8F1" stroke="#9E9580" />
+            <text
+              x="30"
+              y="48"
+              font-family="Menlo, monospace"
+              font-size="10"
+              letter-spacing="1.4"
+              fill="#B23C19"
+            >
+              01 · FIGMA DESKTOP
+            </text>
+            <text x="30" y="73" font-family="Menlo, monospace" font-size="10.5" fill="#121711">
+              03 Home · node 3:106
+            </text>
+            <text
+              x="30"
+              y="90"
+              font-family="-apple-system, Helvetica, sans-serif"
+              font-size="9.5"
+              fill="#5F665B"
+            >
+              official plugin API · read-only
+            </text>
+
+            <path d="M215 100v34" stroke="#9E9580" stroke-dasharray="3 4" />
+            <circle cx="215" cy="115" r="2.6" fill="#B23C19" />
+
+            <rect x="64" y="134" width="302" height="76" fill="#161B15" stroke="#161B15" />
+            <text
+              x="80"
+              y="158"
+              font-family="Menlo, monospace"
+              font-size="10"
+              letter-spacing="1.4"
+              fill="#E97545"
+            >
+              02 · LOCALHOST
+            </text>
+            <text x="80" y="183" font-family="Menlo, monospace" font-size="16" fill="#F2EEE3">
+              127.0.0.1:3846
+            </text>
+            <text
+              x="80"
+              y="199"
+              font-family="-apple-system, Helvetica, sans-serif"
+              font-size="9.5"
+              fill="#A9B3A5"
+            >
+              session auth · job queue · cache
+            </text>
+
+            <path d="M215 210v26" stroke="#9E9580" stroke-dasharray="3 4" />
+
+            <path d="M18 286h394M18 292h394" stroke="#9E9580" />
+            <path
+              d="M18 286C74 228 144 218 215 218s141 10 197 68"
+              stroke="#9E9580"
+              stroke-opacity=".55"
+            />
+            <path d="M82 286V196M348 286V196M72 196h20M338 196h20" stroke="#9E9580" />
+            <path
+              d="M120 233v53M170 221v65M215 218v68M260 221v65M310 233v53"
+              stroke="#9E9580"
+              stroke-opacity=".5"
+            />
+            <path
+              d="M18 286C74 228 144 218 215 218s141 10 197 68"
+              stroke="#B23C19"
+              stroke-width="1.5"
+              stroke-dasharray="2 54"
+            />
+
+            <rect x="14" y="310" width="190" height="40" fill="#FBF8F1" stroke="#9E9580" />
+            <text
+              x="28"
+              y="328"
+              font-family="Menlo, monospace"
+              font-size="9"
+              letter-spacing="1.2"
+              fill="#B23C19"
+            >
+              03 · CACHE
+            </text>
+            <text x="28" y="342" font-family="Menlo, monospace" font-size="10" fill="#121711">
+              ~/.figbridge
+            </text>
+
+            <rect x="226" y="310" width="190" height="40" fill="#FBF8F1" stroke="#9E9580" />
+            <text
+              x="240"
+              y="328"
+              font-family="Menlo, monospace"
+              font-size="9"
+              letter-spacing="1.2"
+              fill="#B23C19"
+            >
+              04 · AGENT
+            </text>
+            <text x="240" y="342" font-family="Menlo, monospace" font-size="10" fill="#121711">
+              spec.md · design.json
+            </text>
+          </svg>
+        </main>
+
+        <footer>
+          <span class="url">awbuilds.github.io/figbridge</span>
+          <span>AGPL-3.0-only · not affiliated with Figma, Inc.</span>
+        </footer>
+      </div>
+    </div>
+  </body>
+</html>

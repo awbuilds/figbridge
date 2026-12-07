@@ -1,0 +1,37 @@
+---
+import type { MarkdownHeading } from "astro";
+
+interface Props {
+  headings: MarkdownHeading[];
+  variant?: "desktop" | "mobile";
+}
+
+const { headings, variant = "desktop" } = Astro.props;
+const items = headings.filter((heading) => heading.depth === 2 || heading.depth === 3);
+---
+{
+  items.length > 0 &&
+  (variant === "mobile" ? (
+    <details class="toc-mobile">
+      <summary>On this page</summary>
+      <ul>
+        {items.map((heading) => (
+          <li class={`depth-${heading.depth}`}>
+            <a href={`#${heading.slug}`}>{heading.text}</a>
+          </li>
+        ))}
+      </ul>
+    </details>
+  ) : (
+    <nav class="docs-toc" aria-label="On this page">
+      <h2>On this page</h2>
+      <ul>
+        {items.map((heading) => (
+          <li class={`depth-${heading.depth}`}>
+            <a href={`#${heading.slug}`}>{heading.text}</a>
+          </li>
+        ))}
+      </ul>
+    </nav>
+  ))
+}

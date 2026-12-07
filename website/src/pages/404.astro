@@ -1,0 +1,133 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import { withBase } from "../lib/site";
+---
+<BaseLayout
+  title="Page not found"
+  description="This page is not part of the FigBridge site."
+  noindex
+>
+  <section class="notfound">
+    <div class="wrap notfound-inner">
+      <div class="notfound-copy">
+        <p class="kicker">Error 404 · no route</p>
+        <p class="notfound-code" aria-hidden="true">404</p>
+        <h1>This bridge goes nowhere.</h1>
+        <p class="notfound-lede">
+          The page you asked for is not here. It may not have been written yet — several FigBridge
+          guides are still in progress.
+        </p>
+        <div class="notfound-actions">
+          <a class="btn btn--primary" href={withBase("/")}>
+            Back to the start <span class="arrow" aria-hidden="true">→</span>
+          </a>
+          <a class="btn" href={withBase("/docs/")}>Open the docs</a>
+        </div>
+      </div>
+
+      <svg
+        class="broken-bridge"
+        viewBox="0 0 420 220"
+        role="img"
+        aria-labelledby="bridge-title bridge-desc"
+      >
+        <title id="bridge-title">A bridge with a missing span</title>
+        <desc id="bridge-desc">A line drawing of a bridge whose middle section is absent.</desc>
+        <g class="bridge-line">
+          <path d="M16 160h388M16 168h388" />
+          <path d="M74 76v92M346 76v92" />
+          <path d="M62 76h24M334 76h24" />
+          <path d="M16 160C60 104 104 86 146 84" />
+          <path d="M274 84C316 86 360 104 404 160" />
+          <path d="M104 116v52M146 100v68M274 100v68M316 116v52" />
+          <path d="M176 160h68" opacity=".18" />
+          <path d="M146 84l-8 15M274 84l8 15" />
+        </g>
+        <g class="bridge-gap">
+          <path d="M164 84l46 34M256 84l-46 34" />
+        </g>
+        <circle cx="210" cy="101" r="3" />
+      </svg>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .notfound {
+    padding-block: clamp(54px, 9vw, 110px);
+    min-height: 58vh;
+  }
+
+  .notfound-inner {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 0.8fr);
+    gap: clamp(32px, 6vw, 80px);
+    align-items: center;
+  }
+
+  .notfound-code {
+    margin-top: 18px;
+    font-family: var(--font-mono);
+    font-size: clamp(4rem, 12vw, 9rem);
+    line-height: 0.8;
+    letter-spacing: -0.06em;
+    color: var(--signal);
+  }
+
+  .notfound h1 {
+    margin-top: 22px;
+    font-family: var(--font-display);
+    font-size: clamp(2rem, 4vw, 3.2rem);
+    line-height: 1.02;
+    letter-spacing: -0.03em;
+    max-width: 14ch;
+  }
+
+  .notfound-lede {
+    margin-top: 16px;
+    max-width: 48ch;
+    color: var(--ink-2);
+  }
+
+  .notfound-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 26px;
+  }
+
+  .broken-bridge {
+    width: 100%;
+    height: auto;
+  }
+
+  .bridge-line path {
+    fill: none;
+    stroke: var(--line-strong);
+    stroke-width: 1.4;
+    vector-effect: non-scaling-stroke;
+  }
+
+  .bridge-gap path {
+    fill: none;
+    stroke: var(--signal);
+    stroke-width: 1.4;
+    stroke-dasharray: 4 5;
+    vector-effect: non-scaling-stroke;
+  }
+
+  .broken-bridge circle {
+    fill: var(--signal);
+  }
+
+  @media (max-width: 760px) {
+    .notfound-inner {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    .broken-bridge {
+      max-width: 380px;
+      order: -1;
+    }
+  }
+</style>

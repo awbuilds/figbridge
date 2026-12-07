@@ -1,0 +1,117 @@
+---
+import { getCollection, render } from "astro:content";
+import BaseLayout from "../layouts/BaseLayout.astro";
+import { VERSION, withBase } from "../lib/site";
+
+const entries = await getCollection("changelog");
+const entry = entries[0];
+const isFallback = !entry || entry.data.fallback;
+const rendered = entry && !entry.data.fallback ? await render(entry) : null;
+
+const description =
+  "Release history for FigBridge. v0.0.1 is an initial developer preview: local-only, read-only and not yet validated against a live Figma document.";
+---
+<BaseLayout title="Changelog" description={description}>
+  <section class="page-hero">
+    <div class="wrap">
+      <p class="kicker">Project history</p>
+      <h1>Changelog</h1>
+      <p class="lede">
+        FigBridge is at <strong>v{VERSION}</strong>, an initial developer preview. Entries describe
+        what is actually in the repository, including what is still pending.
+      </p>
+    </div>
+  </section>
+
+  <section class="page-body">
+    <div class="wrap wrap--narrow">
+      {
+        !isFallback && rendered ? (
+          <div class="prose-page">
+            <p class="changelog-source mono">
+              Synced from <code>CHANGELOG.md</code> at build time.
+            </p>
+            <rendered.Content />
+          </div>
+        ) : (
+          <>
+            <p class="changelog-source mono">
+              No repository <code>CHANGELOG.md</code> yet · fallback entry
+            </p>
+
+            <article class="changelog-entry">
+              <div class="changelog-version">
+                <h2>v{VERSION}</h2>
+                <span class="mono">Initial developer preview</span>
+                <span class="mono">2026-12-07</span>
+              </div>
+              <p class="changelog-intro">
+                The first public shape of FigBridge: a frozen protocol, a local bridge architecture
+                and a documentation site. This is a source preview, not a verified release.
+              </p>
+
+              <h3>In the repository</h3>
+              <ul>
+                <li>Frozen protocol v1 for the plugin, loopback server and CLI.</li>
+                <li>Shared TypeScript types, Zod schemas and stable error codes.</li>
+                <li>Local Fastify server, Figma development plugin and CLI implementations in progress.</li>
+                <li>Static documentation site with build-time sync from <code>docs/</code>.</li>
+                <li>AGPL-3.0-only licensing and explicit security boundaries.</li>
+              </ul>
+
+              <h3>Not yet done</h3>
+              <ul>
+                <li>Manual validation against a live Figma Desktop document.</li>
+                <li>Published npm packages or a Figma Community listing.</li>
+                <li>A verified large batch export. No screen or document counts are claimed.</li>
+                <li>Design modification. v0.0.1 is read-only by design.</li>
+              </ul>
+            </article>
+          </>
+        )
+      }
+
+      <p class="changelog-back">
+        <a href={withBase("/docs/")}>Read the documentation →</a>
+      </p>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .changelog-source {
+    color: var(--muted);
+    font-size: 9px;
+    padding-bottom: 14px;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .changelog-source code {
+    font-family: var(--font-mono);
+    color: var(--ink-2);
+  }
+
+  .changelog-intro {
+    margin-top: 18px;
+    color: var(--ink-2);
+    max-width: 66ch;
+  }
+
+  .changelog-entry h3:first-of-type {
+    margin-top: 30px;
+  }
+
+  .changelog-back {
+    margin-top: 42px;
+    padding-top: 20px;
+    border-top: 1px solid var(--line);
+  }
+
+  .changelog-back a {
+    color: var(--signal);
+  }
+
+  .prose-page :global(h1) {
+    display: none;
+  }
+</style>

@@ -1,0 +1,91 @@
+name: Bug report
+description: Something is broken in FigBridge
+title: "[bug]: "
+labels: ["bug", "triage"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for reporting a bug. Remove tokens, pairing codes, client design data and personal paths before posting. Security issues must go through SECURITY.md, not this form.
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened?
+      description: A clear description of the failure.
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: What did you expect?
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Reproduction steps
+      placeholder: |
+        1. figbridge start
+        2. figbridge connect
+        3. ...
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: FigBridge version
+      placeholder: 0.0.1
+    validations:
+      required: true
+  - type: input
+    id: os
+    attributes:
+      label: OS and version
+      placeholder: macOS 27.2
+    validations:
+      required: true
+  - type: input
+    id: figma
+    attributes:
+      label: Figma Desktop version
+      placeholder: Figma 2026.x
+    validations:
+      required: false
+  - type: input
+    id: node
+    attributes:
+      label: Node version
+      placeholder: 26.12.0
+    validations:
+      required: true
+  - type: textarea
+    id: logs
+    attributes:
+      label: Redacted output / logs
+      description: Run with --verbose or --json. Remove tokens, pairing codes and design content.
+      render: shell
+    validations:
+      required: false
+  - type: dropdown
+    id: area
+    attributes:
+      label: Area
+      options:
+        - CLI
+        - Bridge server
+        - Figma plugin
+        - Export/spec output
+        - Cache/offline
+        - Docs/website
+        - Other
+    validations:
+      required: true
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Checks
+      options:
+        - label: I ran `figbridge doctor`.
+          required: false
+        - label: I removed secrets, tokens and real design data from this report.
+          required: true

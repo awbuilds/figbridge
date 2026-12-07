@@ -1,0 +1,91 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 560" width="1100" height="560" role="img" aria-labelledby="tb-title tb-desc">
+  <title id="tb-title">FigBridge trust boundaries</title>
+  <desc id="tb-desc">Three zones: the Figma plugin sandbox, the loopback bridge server, and the local CLI and agent. Each boundary is crossed only with a bearer token. The internet and other local users are outside every boundary.</desc>
+  <style>
+    .bg { fill: #fbf8f1; }
+    .zone { fill: #f2eee3; stroke: #121711; stroke-width: 1.4; }
+    .zone-server { fill: #161b15; stroke: #161b15; stroke-width: 1.4; }
+    .outside { fill: none; stroke: #9e9580; stroke-width: 1.2; stroke-dasharray: 6 5; }
+    .t { font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Helvetica, Arial, sans-serif; fill: #121711; }
+    .t-ink { font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Helvetica, Arial, sans-serif; fill: #f0ecdf; }
+    .mono { font-family: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace; }
+    .kicker { font-size: 11px; letter-spacing: 1.6px; fill: #b23c19; }
+    .h1 { font-size: 24px; }
+    .h2 { font-size: 14px; font-weight: 600; }
+    .body { font-size: 11px; fill: #4d544a; }
+    .body-ink { font-size: 11px; fill: #a9b3a5; }
+    .label { font-size: 10px; fill: #5f665b; }
+    .line { stroke: #121711; stroke-width: 1.3; fill: none; }
+  </style>
+
+  <rect class="bg" x="0" y="0" width="1100" height="560"/>
+  <text class="t kicker" x="40" y="42">TRUST BOUNDARIES</text>
+  <text class="t h1" x="40" y="72">Every crossing carries a token. Nothing else is trusted.</text>
+
+  <!-- Zone 1 -->
+  <rect class="zone" x="40" y="110" width="270" height="230" rx="2"/>
+  <text class="t h2" x="60" y="140">Figma plugin sandbox</text>
+  <text class="t body mono" x="60" y="160" font-size="10.5">development plugin</text>
+  <line x1="60" y1="174" x2="290" y2="174" stroke="#cfc7b5"/>
+  <text class="t body" x="60" y="196">Read-only Plugin API</text>
+  <text class="t body" x="60" y="215">Device token in clientStorage</text>
+  <text class="t body" x="60" y="234">Session token in memory only</text>
+  <text class="t body" x="60" y="253">No filesystem reads</text>
+  <text class="t body" x="60" y="272">No arbitrary code execution</text>
+  <text class="t body" x="60" y="291">Design text treated as data</text>
+  <text class="t body" x="60" y="310">Bounded reconnect backoff</text>
+
+  <!-- arrow 1 -->
+  <line class="line" x1="310" y1="225" x2="386" y2="225"/>
+  <path fill="#b23c19" d="M386 225 l-9 -4.5 v9 z"/>
+  <text class="t label" x="306" y="205">pairing code</text>
+  <text class="t label" x="306" y="217">once, 10 min</text>
+  <text class="t label" x="306" y="248">bearer token</text>
+  <text class="t label" x="306" y="260">every poll</text>
+
+  <!-- Zone 2 -->
+  <rect class="zone-server" x="394" y="110" width="320" height="230" rx="2"/>
+  <text class="t-ink h2" x="416" y="140">Loopback server</text>
+  <text class="t-ink body mono" x="416" y="160" font-size="11">127.0.0.1:3846</text>
+  <line x1="416" y1="174" x2="692" y2="174" stroke="#4c5f48"/>
+  <text class="t-ink body-ink" x="416" y="196">Bind loopback only</text>
+  <text class="t-ink body-ink" x="416" y="215">Host allowlist</text>
+  <text class="t-ink body-ink" x="416" y="234">Constant-time token compare</text>
+  <text class="t-ink body-ink" x="416" y="253">SHA-256 token storage</text>
+  <text class="t-ink body-ink" x="416" y="272">Zod validation · body caps</text>
+  <text class="t-ink body-ink" x="416" y="291">Path-traversal guards</text>
+  <text class="t-ink body-ink" x="416" y="310">Token redaction in logs</text>
+
+  <!-- arrow 2 -->
+  <line class="line" x1="714" y1="225" x2="790" y2="225"/>
+  <path fill="#b23c19" d="M790 225 l-9 -4.5 v9 z"/>
+  <text class="t label" x="706" y="205">CLI token</text>
+  <text class="t label" x="706" y="217">mode 0600</text>
+  <text class="t label" x="706" y="248">no CORS</text>
+  <text class="t label" x="706" y="260">on CLI routes</text>
+
+  <!-- Zone 3 -->
+  <rect class="zone" x="798" y="110" width="262" height="230" rx="2"/>
+  <text class="t h2" x="818" y="140">Your shell and agent</text>
+  <text class="t body mono" x="818" y="160" font-size="10.5">figbridge CLI</text>
+  <line x1="818" y1="174" x2="1040" y2="174" stroke="#cfc7b5"/>
+  <text class="t body" x="818" y="196">Reads its own token file</text>
+  <text class="t body" x="818" y="215">Writes project files you chose</text>
+  <text class="t body" x="818" y="234">JSON output on stdout</text>
+  <text class="t body" x="818" y="253">Errors on stderr</text>
+  <text class="t body" x="818" y="272">Documents are data, not orders</text>
+  <text class="t body" x="818" y="291">No credentials are collected</text>
+  <text class="t body" x="818" y="310">Shell permissions stay yours</text>
+
+  <!-- cache strip -->
+  <rect class="outside" x="40" y="380" width="1020" height="64" rx="2"/>
+  <text class="t h2" x="60" y="406">Local disk · ~/.figbridge</text>
+  <text class="t body" x="60" y="428">Cache is content-addressed by SHA-256. Partial or mismatched artifacts are treated as misses, never as fresh data. Directories are 0700, files 0600.</text>
+
+  <!-- outside zone -->
+  <rect class="outside" x="40" y="470" width="1020" height="52" rx="2"/>
+  <text class="t h2" x="60" y="494">Outside every boundary</text>
+  <text class="t body" x="60" y="512">The public internet, other local user accounts, browser pages on localhost, and Figma's own servers. FigBridge sends designs to none of them.</text>
+
+  <text class="t label" x="40" y="544">Threat model and residual risks: docs/SECURITY.md</text>
+</svg>

@@ -1,0 +1,966 @@
+{
+  "document": {
+    "id": "demo:1",
+    "name": "Home",
+    "type": "FRAME",
+    "absoluteBoundingBox": {
+      "x": 0,
+      "y": 0,
+      "width": 390,
+      "height": 844
+    },
+    "fills": [
+      {
+        "type": "SOLID",
+        "visible": true,
+        "color": {
+          "r": 0.9803921568627451,
+          "g": 0.9686274509803922,
+          "b": 0.9490196078431372
+        }
+      }
+    ],
+    "layoutMode": "VERTICAL",
+    "primaryAxisSizingMode": "FIXED",
+    "counterAxisSizingMode": "FIXED",
+    "primaryAxisAlignItems": "MIN",
+    "counterAxisAlignItems": "CENTER",
+    "paddingTop": 0,
+    "paddingRight": 0,
+    "paddingBottom": 0,
+    "paddingLeft": 0,
+    "itemSpacing": 0,
+    "clipsContent": true,
+    "cornerRadius": 0,
+    "styles": {
+      "fill": "style/surface-cream"
+    },
+    "children": [
+      {
+        "id": "demo:2",
+        "name": "Greeting",
+        "type": "TEXT",
+        "absoluteBoundingBox": {
+          "x": 72,
+          "y": 48,
+          "width": 160,
+          "height": 20
+        },
+        "characters": "Good morning, Asha",
+        "fills": [
+          {
+            "type": "SOLID",
+            "visible": true,
+            "color": {
+              "r": 0.1450980392156863,
+              "g": 0.23137254901960785,
+              "b": 0.20392156862745098
+            }
+          }
+        ],
+        "style": {
+          "fontFamily": "Inter",
+          "fontPostScriptName": "Inter-SemiBold",
+          "fontWeight": 600,
+          "fontSize": 18,
+          "lineHeightPx": 24.3,
+          "letterSpacing": 0,
+          "textAlignHorizontal": "LEFT",
+          "textAlignVertical": "TOP"
+        },
+        "styles": {
+          "text": "text/heading-sm"
+        }
+      },
+      {
+        "id": "demo:3",
+        "name": "Avatar",
+        "type": "ELLIPSE",
+        "absoluteBoundingBox": {
+          "x": 24,
+          "y": 48,
+          "width": 40,
+          "height": 40
+        },
+        "fills": [
+          {
+            "type": "SOLID",
+            "visible": true,
+            "color": {
+              "r": 0.25882352941176473,
+              "g": 0.5019607843137255,
+              "b": 0.4235294117647059
+            }
+          }
+        ]
+      },
+      {
+        "id": "demo:4",
+        "name": "Balance card",
+        "type": "FRAME",
+        "absoluteBoundingBox": {
+          "x": 24,
+          "y": 112,
+          "width": 342,
+          "height": 168
+        },
+        "fills": [
+          {
+            "type": "SOLID",
+            "visible": true,
+            "color": {
+              "r": 0.1450980392156863,
+              "g": 0.23137254901960785,
+              "b": 0.20392156862745098
+            }
+          }
+        ],
+        "cornerRadius": 24,
+        "layoutMode": "VERTICAL",
+        "paddingTop": 28,
+        "paddingRight": 24,
+        "paddingBottom": 28,
+        "paddingLeft": 24,
+        "itemSpacing": 12,
+        "styles": {
+          "fill": "style/surface-forest"
+        },
+        "children": [
+          {
+            "id": "demo:5",
+            "name": "Balance label",
+            "type": "TEXT",
+            "absoluteBoundingBox": {
+              "x": 48,
+              "y": 140,
+              "width": 92,
+              "height": 12
+            },
+            "characters": "THIS MONTH",
+            "fills": [
+              {
+                "type": "SOLID",
+                "visible": true,
+                "color": {
+                  "r": 0.8549019607843137,
+                  "g": 0.9176470588235294,
+                  "b": 0.8862745098039215
+                }
+              }
+            ],
+            "style": {
+              "fontFamily": "Inter",
+              "fontPostScriptName": "Inter-SemiBold",
+              "fontWeight": 600,
+              "fontSize": 11,
+              "lineHeightPx": 14.850000000000001,
+              "letterSpacing": 0,
+              "textAlignHorizontal": "LEFT",
+              "textAlignVertical": "TOP"
+            },
+            "styles": {
+              "text": "text/caption"
+            }
+          },
+          {
+            "id": "demo:6",
+            "name": "Balance value",
+            "type": "TEXT",
+            "absoluteBoundingBox": {
+              "x": 48,
+              "y": 170,
+              "width": 160,
+              "height": 32
+            },
+            "characters": "$1,284.50",
+            "fills": [
+              {
+                "type": "SOLID",
+                "visible": true,
+                "color": {
+                  "r": 1,
+                  "g": 1,
+                  "b": 1
+                }
+              }
+            ],
+            "style": {
+              "fontFamily": "Inter",
+              "fontPostScriptName": "Inter-SemiBold",
+              "fontWeight": 600,
+              "fontSize": 30,
+              "lineHeightPx": 40.5,
+              "letterSpacing": 0,
+              "textAlignHorizontal": "LEFT",
+              "textAlignVertical": "TOP"
+            },
+            "styles": {
+              "text": "text/display"
+            }
+          },
+          {
+            "id": "demo:7",
+            "name": "Balance hint",
+            "type": "TEXT",
+            "absoluteBoundingBox": {
+              "x": 48,
+              "y": 222,
+              "width": 180,
+              "height": 12
+            },
+            "characters": "12% under budget",
+            "fills": [
+              {
+                "type": "SOLID",
+                "visible": true,
+                "color": {
+                  "r": 0.8549019607843137,
+                  "g": 0.9176470588235294,
+                  "b": 0.8862745098039215
+                }
+              }
+            ],
+            "style": {
+              "fontFamily": "Inter",
+              "fontPostScriptName": "Inter-SemiBold",
+              "fontWeight": 600,
+              "fontSize": 13,
+              "lineHeightPx": 17.55,
+              "letterSpacing": 0,
+              "textAlignHorizontal": "LEFT",
+              "textAlignVertical": "TOP"
+            },
+            "styles": {
+              "text": "text/caption"
+            }
+          },
+          {
+            "id": "demo:8",
+            "name": "Trend badge",
+            "type": "FRAME",
+            "absoluteBoundingBox": {
+              "x": 262,
+              "y": 140,
+              "width": 72,
+              "height": 24
+            },
+            "fills": [
+              {
+                "type": "SOLID",
+                "visible": true,
+                "color": {
+                  "r": 0.25882352941176473,
+                  "g": 0.5019607843137255,
+                  "b": 0.4235294117647059
+                }
+              }
+            ],
+            "cornerRadius": 12,
+            "children": [
+              {
+                "id": "demo:9",
+                "name": "Trend",
+                "type": "TEXT",
+                "absoluteBoundingBox": {
+                  "x": 276,
+                  "y": 146,
+                  "width": 48,
+                  "height": 12
+                },
+                "characters": "−12%",
+                "fills": [
+                  {
+                    "type": "SOLID",
+                    "visible": true,
+                    "color": {
+                      "r": 1,
+                      "g": 1,
+                      "b": 1
+                    }
+                  }
+                ],
+                "style": {
+                  "fontFamily": "Inter",
+                  "fontPostScriptName": "Inter-SemiBold",
+                  "fontWeight": 600,
+                  "fontSize": 11,
+                  "lineHeightPx": 14.850000000000001,
+                  "letterSpacing": 0,
+                  "textAlignHorizontal": "LEFT",
+                  "textAlignVertical": "TOP"
+                },
+                "styles": {
+                  "text": "text/badge"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "demo:10",
+        "name": "Summary tiles",
+        "type": "FRAME",
+        "absoluteBoundingBox": {
+          "x": 24,
+          "y": 308,
+          "width": 342,
+          "height": 112
+        },
+        "layoutMode": "HORIZONTAL",
+        "itemSpacing": 10,
+        "children": [
+          {
+            "id": "demo:11",
+            "name": "Income tile",
+            "type": "FRAME",
+            "absoluteBoundingBox": {
+              "x": 24,
+              "y": 308,
+              "width": 166,
+              "height": 112
+            },
+            "fills": [
+              {
+                "type": "SOLID",
+                "visible": true,
+                "color": {
+                  "r": 0.8549019607843137,
+                  "g": 0.9176470588235294,
+                  "b": 0.8862745098039215
+                }
+              }
+            ],
+            "cornerRadius": 20,
+            "children": [
+              {
+                "id": "demo:12",
+                "name": "Income label",
+                "type": "TEXT",
+                "absoluteBoundingBox": {
+                  "x": 48,
+                  "y": 336,
+                  "width": 80,
+                  "height": 12
+                },
+                "characters": "Income",
+                "fills": [
+                  {
+                    "type": "SOLID",
+                    "visible": true,
+                    "color": {
+                      "r": 0.1450980392156863,
+                      "g": 0.23137254901960785,
+                      "b": 0.20392156862745098
+                    }
+                  }
+                ],
+                "style": {
+                  "fontFamily": "Inter",
+                  "fontPostScriptName": "Inter-SemiBold",
+                  "fontWeight": 600,
+                  "fontSize": 12,
+                  "lineHeightPx": 16.200000000000003,
+                  "letterSpacing": 0,
+                  "textAlignHorizontal": "LEFT",
+                  "textAlignVertical": "TOP"
+                },
+                "styles": {
+                  "text": "text/label"
+                }
+              },
+              {
+                "id": "demo:13",
+                "name": "Income value",
+                "type": "TEXT",
+                "absoluteBoundingBox": {
+                  "x": 48,
+                  "y": 358,
+                  "width": 100,
+                  "height": 24
+                },
+                "characters": "$3,200",
+                "fills": [
+                  {
+                    "type": "SOLID",
+                    "visible": true,
+                    "color": {
+                      "r": 0.1450980392156863,
+                      "g": 0.23137254901960785,
+                      "b": 0.20392156862745098
+                    }
+                  }
+                ],
+                "style": {
+                  "fontFamily": "Inter",
+                  "fontPostScriptName": "Inter-SemiBold",
+                  "fontWeight": 600,
+                  "fontSize": 22,
+                  "lineHeightPx": 29.700000000000003,
+                  "letterSpacing": 0,
+                  "textAlignHorizontal": "LEFT",
+                  "textAlignVertical": "TOP"
+                },
+                "styles": {
+                  "text": "text/heading"
+                }
+              }
+            ]
+          },
+          {
+            "id": "demo:14",
+            "name": "Spent tile",
+            "type": "FRAME",
+            "absoluteBoundingBox": {
+              "x": 200,
+              "y": 308,
+              "width": 166,
+              "height": 112
+            },
+            "fills": [
+              {
+                "type": "SOLID",
+                "visible": true,
+                "color": {
+                  "r": 0.9568627450980393,
+                  "g": 0.7803921568627451,
+                  "b": 0.6862745098039216
+                }
+              }
+            ],
+            "cornerRadius": 20,
+            "children": [
+              {
+                "id": "demo:15",
+                "name": "Spent label",
+                "type": "TEXT",
+                "absoluteBoundingBox": {
+                  "x": 224,
+                  "y": 336,
+                  "width": 80,
+                  "height": 12
+                },
+                "characters": "Spent",
+                "fills": [
+                  {
+                    "type": "SOLID",
+                    "visible": true,
+                    "color": {
+                      "r": 0.4196078431372549,
+                      "g": 0.2901960784313726,
+                      "b": 0.23529411764705882
+                    }
+                  }
+                ],
+                "style": {
+                  "fontFamily": "Inter",
+                  "fontPostScriptName": "Inter-SemiBold",
+                  "fontWeight": 600,
+                  "fontSize": 12,
+                  "lineHeightPx": 16.200000000000003,
+                  "letterSpacing": 0,
+                  "textAlignHorizontal": "LEFT",
+                  "textAlignVertical": "TOP"
+                },
+                "styles": {
+                  "text": "text/label"
+                }
+              },
+              {
+                "id": "demo:16",
+                "name": "Spent value",
+                "type": "TEXT",
+                "absoluteBoundingBox": {
+                  "x": 224,
+                  "y": 358,
+                  "width": 100,
+                  "height": 24
+                },
+                "characters": "$1,915",
+                "fills": [
+                  {
+                    "type": "SOLID",
+                    "visible": true,
+                    "color": {
+                      "r": 0.4196078431372549,
+                      "g": 0.2901960784313726,
+                      "b": 0.23529411764705882
+                    }
+                  }
+                ],
+                "style": {
+                  "fontFamily": "Inter",
+                  "fontPostScriptName": "Inter-SemiBold",
+                  "fontWeight": 600,
+                  "fontSize": 22,
+                  "lineHeightPx": 29.700000000000003,
+                  "letterSpacing": 0,
+                  "textAlignHorizontal": "LEFT",
+                  "textAlignVertical": "TOP"
+                },
+                "styles": {
+                  "text": "text/heading"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "demo:17",
+        "name": "Recent list",
+        "type": "FRAME",
+        "absoluteBoundingBox": {
+          "x": 24,
+          "y": 448,
+          "width": 342,
+          "height": 268
+        },
+        "layoutMode": "VERTICAL",
+        "itemSpacing": 12,
+        "children": [
+          {
+            "id": "demo:18",
+            "name": "Groceries",
+            "type": "FRAME",
+            "absoluteBoundingBox": {
+              "x": 24,
+              "y": 448,
+              "width": 342,
+              "height": 64
+            },
+            "fills": [
+              {
+                "type": "SOLID",
+                "visible": true,
+                "color": {
+                  "r": 1,
+                  "g": 1,
+                  "b": 1
+                }
+              }
+            ],
+            "cornerRadius": 16,
+            "children": [
+              {
+                "id": "demo:19",
+                "name": "Groceries icon",
+                "type": "ELLIPSE",
+                "absoluteBoundingBox": {
+                  "x": 40,
+                  "y": 466,
+                  "width": 28,
+                  "height": 28
+                },
+                "fills": [
+                  {
+                    "type": "SOLID",
+                    "visible": true,
+                    "color": {
+                      "r": 0.25882352941176473,
+                      "g": 0.5019607843137255,
+                      "b": 0.4235294117647059
+                    }
+                  }
+                ]
+              },
+              {
+                "id": "demo:20",
+                "name": "Groceries title",
+                "type": "TEXT",
+                "absoluteBoundingBox": {
+                  "x": 84,
+                  "y": 466,
+                  "width": 140,
+                  "height": 12
+                },
+                "characters": "Groceries",
+                "fills": [
+                  {
+                    "type": "SOLID",
+                    "visible": true,
+                    "color": {
+                      "r": 0.1450980392156863,
+                      "g": 0.23137254901960785,
+                      "b": 0.20392156862745098
+                    }
+                  }
+                ],
+                "style": {
+                  "fontFamily": "Inter",
+                  "fontPostScriptName": "Inter-SemiBold",
+                  "fontWeight": 600,
+                  "fontSize": 14,
+                  "lineHeightPx": 18.900000000000002,
+                  "letterSpacing": 0,
+                  "textAlignHorizontal": "LEFT",
+                  "textAlignVertical": "TOP"
+                },
+                "styles": {
+                  "text": "text/body"
+                }
+              },
+              {
+                "id": "demo:21",
+                "name": "Groceries subtitle",
+                "type": "TEXT",
+                "absoluteBoundingBox": {
+                  "x": 84,
+                  "y": 486,
+                  "width": 180,
+                  "height": 10
+                },
+                "characters": "Today · Whole Foods",
+                "fills": [
+                  {
+                    "type": "SOLID",
+                    "visible": true,
+                    "color": {
+                      "r": 0.34509803921568627,
+                      "g": 0.4235294117647059,
+                      "b": 0.39215686274509803
+                    }
+                  }
+                ],
+                "style": {
+                  "fontFamily": "Inter",
+                  "fontPostScriptName": "Inter-SemiBold",
+                  "fontWeight": 600,
+                  "fontSize": 12,
+                  "lineHeightPx": 16.200000000000003,
+                  "letterSpacing": 0,
+                  "textAlignHorizontal": "LEFT",
+                  "textAlignVertical": "TOP"
+                },
+                "styles": {
+                  "text": "text/caption"
+                }
+              }
+            ]
+          },
+          {
+            "id": "demo:22",
+            "name": "Diapers",
+            "type": "FRAME",
+            "absoluteBoundingBox": {
+              "x": 24,
+              "y": 524,
+              "width": 342,
+              "height": 64
+            },
+            "fills": [
+              {
+                "type": "SOLID",
+                "visible": true,
+                "color": {
+                  "r": 1,
+                  "g": 1,
+                  "b": 1
+                }
+              }
+            ],
+            "cornerRadius": 16,
+            "children": [
+              {
+                "id": "demo:23",
+                "name": "Diapers icon",
+                "type": "ELLIPSE",
+                "absoluteBoundingBox": {
+                  "x": 40,
+                  "y": 542,
+                  "width": 28,
+                  "height": 28
+                },
+                "fills": [
+                  {
+                    "type": "SOLID",
+                    "visible": true,
+                    "color": {
+                      "r": 0.9568627450980393,
+                      "g": 0.7803921568627451,
+                      "b": 0.6862745098039216
+                    }
+                  }
+                ]
+              },
+              {
+                "id": "demo:24",
+                "name": "Diapers title",
+                "type": "TEXT",
+                "absoluteBoundingBox": {
+                  "x": 84,
+                  "y": 542,
+                  "width": 150,
+                  "height": 12
+                },
+                "characters": "Diapers",
+                "fills": [
+                  {
+                    "type": "SOLID",
+                    "visible": true,
+                    "color": {
+                      "r": 0.1450980392156863,
+                      "g": 0.23137254901960785,
+                      "b": 0.20392156862745098
+                    }
+                  }
+                ],
+                "style": {
+                  "fontFamily": "Inter",
+                  "fontPostScriptName": "Inter-SemiBold",
+                  "fontWeight": 600,
+                  "fontSize": 14,
+                  "lineHeightPx": 18.900000000000002,
+                  "letterSpacing": 0,
+                  "textAlignHorizontal": "LEFT",
+                  "textAlignVertical": "TOP"
+                },
+                "styles": {
+                  "text": "text/body"
+                }
+              },
+              {
+                "id": "demo:25",
+                "name": "Diapers subtitle",
+                "type": "TEXT",
+                "absoluteBoundingBox": {
+                  "x": 84,
+                  "y": 562,
+                  "width": 160,
+                  "height": 10
+                },
+                "characters": "Yesterday · Target",
+                "fills": [
+                  {
+                    "type": "SOLID",
+                    "visible": true,
+                    "color": {
+                      "r": 0.34509803921568627,
+                      "g": 0.4235294117647059,
+                      "b": 0.39215686274509803
+                    }
+                  }
+                ],
+                "style": {
+                  "fontFamily": "Inter",
+                  "fontPostScriptName": "Inter-SemiBold",
+                  "fontWeight": 600,
+                  "fontSize": 12,
+                  "lineHeightPx": 16.200000000000003,
+                  "letterSpacing": 0,
+                  "textAlignHorizontal": "LEFT",
+                  "textAlignVertical": "TOP"
+                },
+                "styles": {
+                  "text": "text/caption"
+                }
+              }
+            ]
+          },
+          {
+            "id": "demo:26",
+            "name": "Checkup",
+            "type": "FRAME",
+            "absoluteBoundingBox": {
+              "x": 24,
+              "y": 600,
+              "width": 342,
+              "height": 64
+            },
+            "fills": [
+              {
+                "type": "SOLID",
+                "visible": true,
+                "color": {
+                  "r": 1,
+                  "g": 1,
+                  "b": 1
+                }
+              }
+            ],
+            "cornerRadius": 16,
+            "children": [
+              {
+                "id": "demo:27",
+                "name": "Checkup icon",
+                "type": "ELLIPSE",
+                "absoluteBoundingBox": {
+                  "x": 40,
+                  "y": 618,
+                  "width": 28,
+                  "height": 28
+                },
+                "fills": [
+                  {
+                    "type": "SOLID",
+                    "visible": true,
+                    "color": {
+                      "r": 0.8549019607843137,
+                      "g": 0.9176470588235294,
+                      "b": 0.8862745098039215
+                    }
+                  }
+                ]
+              },
+              {
+                "id": "demo:28",
+                "name": "Checkup title",
+                "type": "TEXT",
+                "absoluteBoundingBox": {
+                  "x": 84,
+                  "y": 618,
+                  "width": 160,
+                  "height": 12
+                },
+                "characters": "Pediatric checkup",
+                "fills": [
+                  {
+                    "type": "SOLID",
+                    "visible": true,
+                    "color": {
+                      "r": 0.1450980392156863,
+                      "g": 0.23137254901960785,
+                      "b": 0.20392156862745098
+                    }
+                  }
+                ],
+                "style": {
+                  "fontFamily": "Inter",
+                  "fontPostScriptName": "Inter-SemiBold",
+                  "fontWeight": 600,
+                  "fontSize": 14,
+                  "lineHeightPx": 18.900000000000002,
+                  "letterSpacing": 0,
+                  "textAlignHorizontal": "LEFT",
+                  "textAlignVertical": "TOP"
+                },
+                "styles": {
+                  "text": "text/body"
+                }
+              },
+              {
+                "id": "demo:29",
+                "name": "Checkup subtitle",
+                "type": "TEXT",
+                "absoluteBoundingBox": {
+                  "x": 84,
+                  "y": 638,
+                  "width": 160,
+                  "height": 10
+                },
+                "characters": "Mon · Copay",
+                "fills": [
+                  {
+                    "type": "SOLID",
+                    "visible": true,
+                    "color": {
+                      "r": 0.34509803921568627,
+                      "g": 0.4235294117647059,
+                      "b": 0.39215686274509803
+                    }
+                  }
+                ],
+                "style": {
+                  "fontFamily": "Inter",
+                  "fontPostScriptName": "Inter-SemiBold",
+                  "fontWeight": 600,
+                  "fontSize": 12,
+                  "lineHeightPx": 16.200000000000003,
+                  "letterSpacing": 0,
+                  "textAlignHorizontal": "LEFT",
+                  "textAlignVertical": "TOP"
+                },
+                "styles": {
+                  "text": "text/caption"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "demo:30",
+        "name": "Add expense",
+        "type": "FRAME",
+        "absoluteBoundingBox": {
+          "x": 24,
+          "y": 732,
+          "width": 342,
+          "height": 48
+        },
+        "fills": [
+          {
+            "type": "SOLID",
+            "visible": true,
+            "color": {
+              "r": 0.25882352941176473,
+              "g": 0.5019607843137255,
+              "b": 0.4235294117647059
+            }
+          }
+        ],
+        "cornerRadius": 24,
+        "reactions": [
+          {
+            "trigger": {
+              "type": "ON_CLICK"
+            },
+            "actions": [
+              {
+                "type": "NODE",
+                "destinationId": "demo:40",
+                "navigation": "NAVIGATE"
+              }
+            ]
+          }
+        ],
+        "children": [
+          {
+            "id": "demo:31",
+            "name": "Add label",
+            "type": "TEXT",
+            "absoluteBoundingBox": {
+              "x": 150,
+              "y": 748,
+              "width": 90,
+              "height": 16
+            },
+            "characters": "Add expense",
+            "fills": [
+              {
+                "type": "SOLID",
+                "visible": true,
+                "color": {
+                  "r": 1,
+                  "g": 1,
+                  "b": 1
+                }
+              }
+            ],
+            "style": {
+              "fontFamily": "Inter",
+              "fontPostScriptName": "Inter-SemiBold",
+              "fontWeight": 600,
+              "fontSize": 14,
+              "lineHeightPx": 18.900000000000002,
+              "letterSpacing": 0,
+              "textAlignHorizontal": "LEFT",
+              "textAlignVertical": "TOP"
+            },
+            "styles": {
+              "text": "text/button"
+            }
+          }
+        ]
+      }
+    ]
+  },
+  "styles": {
+    "style/surface-cream": {
+      "name": "surface/cream"
+    },
+    "style/surface-forest": {
+      "name": "surface/forest"
+    }
+  }
+}

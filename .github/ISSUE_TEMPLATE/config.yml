@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Installation and troubleshooting
+    url: https://awbuilds.github.io/figbridge/docs/troubleshooting/
+    about: Read this before opening a bug report.
+  - name: Security policy
+    url: https://github.com/awbuilds/figbridge/blob/main/SECURITY.md
+    about: Report vulnerabilities privately; do not open a public issue.

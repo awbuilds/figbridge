@@ -1,0 +1,56 @@
+name: Live Figma integration report
+description: Record a manual Figma Desktop test (read-only)
+title: "[integration]: "
+labels: ["integration", "triage"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        This form records real Figma Desktop behaviour. Do not attach client design files or proprietary screenshots. Mock tests do not belong here.
+  - type: input
+    id: figma
+    attributes:
+      label: Figma Desktop version
+      placeholder: Figma 2026.x
+    validations:
+      required: true
+  - type: input
+    id: os
+    attributes:
+      label: OS
+      placeholder: macOS 27.2 / Windows 11
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: FigBridge version
+      placeholder: 0.0.1
+    validations:
+      required: true
+  - type: checkboxes
+    id: steps
+    attributes:
+      label: Steps completed
+      options:
+        - label: Imported the plugin manifest in Figma Desktop
+        - label: Paired the plugin with a local server
+        - label: Read document/pages/screens
+        - label: Exported PNG + JSON + spec for one screen
+        - label: Compared the PNG with Figma
+        - label: Closed Figma and read the export offline
+        - label: Ran a 3-screen batch (or larger)
+  - type: textarea
+    id: result
+    attributes:
+      label: Result
+      description: What passed, what failed, and exact error codes.
+    validations:
+      required: true
+  - type: textarea
+    id: notes
+    attributes:
+      label: Notes
+      description: Redacted logs only. Mention any Figma plan limitations encountered.
+    validations:
+      required: false

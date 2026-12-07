@@ -1,0 +1,91 @@
+name: Release
+
+on:
+  push:
+    tags:
+      - "v*"
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    name: Publish GitHub release
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 26
+          cache: npm
+
+      - name: Install
+        run: npm ci
+
+      - name: Verify
+        run: |
+          npm run lint
+          npm run typecheck
+          npm run build
+          npm test
+          npm run test:e2e
+          npm run validate:manifest
+
+      - name: Package plugin
+        shell: bash
+        run: |
+          VERSION="${GITHUB_REF_NAME#v}"
+          OUT="release/figbridge-plugin-v${VERSION}"
+          mkdir -p "${OUT}"
+          cp packages/figma-plugin/manifest.json "${OUT}/manifest.json"
+          cp -R packages/figma-plugin/dist "${OUT}/dist"
+          cp LICENSE "${OUT}/LICENSE"
+          if [ -f packages/figma-plugin/README.md ]; then
+            cp packages/figma-plugin/README.md "${OUT}/README.md"
+          else
+            cp README.md "${OUT}/README.md"
+          fi
+          (cd release && zip -r "figbridge-plugin-v${VERSION}.zip" "figbridge-plugin-v${VERSION}")
+          sha256sum release/*.zip > release/SHA256SUMS.txt
+          cat release/SHA256SUMS.txt
+
+      - name: Create release notes
+        shell: bash
+        run: |
+          VERSION="${GITHUB_REF_NAME#v}"
+          {
+            echo "FigBridge v${VERSION} — developer preview"
+            echo ""
+            echo "Local-first, read-only Figma bridge for AI coding agents."
+            echo "No MCP, no Figma REST token, no cloud."
+            echo ""
+            echo "### Install the plugin"
+            echo ""
+            echo "1. Download and extract \`figbridge-plugin-v${VERSION}.zip\`."
+            echo "2. In Figma Desktop: Plugins → Development → Import plugin from manifest…"
+            echo "3. Select the extracted \`manifest.json\`, then run \`figbridge start\` and \`figbridge connect\`."
+            echo ""
+            echo "### Notes"
+            echo ""
+            echo "- Read-only MVP. Figma design modification is out of scope."
+            echo "- Live Figma validation is tracked separately in docs/INTEGRATION_TESTS.md."
+            echo "- The plugin is a development plugin; it is not published to Figma Community."
+            echo "- The CLI is installed from source in v${VERSION}; npm registry publication is not part of this release."
+            echo "- License: AGPL-3.0-only."
+            echo ""
+            echo "Full changelog: https://github.com/${GITHUB_REPOSITORY}/blob/main/CHANGELOG.md"
+          } > release/release-notes.md
+
+      - name: Create GitHub release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          VERSION="${GITHUB_REF_NAME#v}"
+          gh release create "${GITHUB_REF_NAME}" \
+            --title "FigBridge v${VERSION}" \
+            --notes-file release/release-notes.md \
+            "release/figbridge-plugin-v${VERSION}.zip" \
+            release/SHA256SUMS.txt

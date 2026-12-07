@@ -1,0 +1,103 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 640" width="1120" height="640" role="img" aria-labelledby="arch-title arch-desc">
+  <title id="arch-title">FigBridge architecture</title>
+  <desc id="arch-desc">Figma Desktop runs a read-only development plugin that long-polls a loopback bridge server. The server queues jobs, stores checksummed artifacts in ~/.figbridge, and serves the figbridge CLI. The CLI writes project files that any coding agent can read.</desc>
+  <style>
+    .bg { fill: #fbf8f1; }
+    .box { fill: #f2eee3; stroke: #121711; stroke-width: 1.4; }
+    .box-ink { fill: #161b15; stroke: #161b15; stroke-width: 1.4; }
+    .box-disk { fill: #f2eee3; stroke: #9e9580; stroke-width: 1.2; stroke-dasharray: 5 4; }
+    .t { font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Helvetica, Arial, sans-serif; fill: #121711; }
+    .t-ink { font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Helvetica, Arial, sans-serif; fill: #f0ecdf; }
+    .mono { font-family: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace; }
+    .kicker { font-size: 11px; letter-spacing: 1.6px; fill: #b23c19; }
+    .h1 { font-size: 26px; }
+    .h2 { font-size: 15px; font-weight: 600; }
+    .body { font-size: 11.5px; fill: #4d544a; }
+    .body-ink { font-size: 11.5px; fill: #a9b3a5; }
+    .label { font-size: 10px; letter-spacing: 0.8px; fill: #5f665b; }
+    .line { stroke: #121711; stroke-width: 1.3; fill: none; }
+    .line-soft { stroke: #9e9580; stroke-width: 1.2; fill: none; stroke-dasharray: 5 4; }
+    .accent { fill: #b23c19; }
+  </style>
+
+  <rect class="bg" x="0" y="0" width="1120" height="640"/>
+
+  <text class="t kicker" x="48" y="46">FIGBRIDGE · V0.0.1</text>
+  <text class="t h1" x="48" y="78">One loopback hop from the canvas to your agent.</text>
+  <text class="t body" x="48" y="100">Read-only. No MCP, no REST token, no cloud service.</text>
+
+  <!-- Figma Desktop -->
+  <rect class="box" x="48" y="140" width="240" height="180" rx="2"/>
+  <text class="t h2" x="68" y="170">Figma Desktop</text>
+  <text class="t body mono" x="68" y="190" font-size="11">development plugin</text>
+  <line class="line-soft" x1="68" y1="204" x2="268" y2="204"/>
+  <text class="t body" x="68" y="226">Official Plugin API</text>
+  <text class="t body" x="68" y="245">Reads the open document</text>
+  <text class="t body" x="68" y="264">Never writes to it</text>
+  <text class="t body" x="68" y="283">Pairs once, reconnects after</text>
+
+  <!-- long poll arrow -->
+  <line class="line" x1="288" y1="230" x2="372" y2="230"/>
+  <path class="accent" d="M372 230 l-9 -4.5 v9 z"/>
+  <text class="t label" x="293" y="205">auth'd</text>
+  <text class="t label" x="293" y="218">long-poll</text>
+  <text class="t label" x="288" y="252">jobs out</text>
+  <text class="t label" x="288" y="265">artifacts in</text>
+
+  <!-- Bridge server -->
+  <rect class="box-ink" x="380" y="126" width="290" height="208" rx="2"/>
+  <text class="t-ink h2" x="402" y="158">Bridge server</text>
+  <text class="t-ink mono" x="402" y="180" font-size="12">127.0.0.1:3846</text>
+  <line x1="402" y1="194" x2="648" y2="194" stroke="#4c5f48" stroke-width="1.2"/>
+  <text class="t-ink body-ink" x="402" y="216">Fastify · session queue</text>
+  <text class="t-ink body-ink" x="402" y="235">Bearer auth · rate limits</text>
+  <text class="t-ink body-ink" x="402" y="254">Zod validation · size caps</text>
+  <text class="t-ink body-ink" x="402" y="273">Streams artifacts to cache</text>
+  <text class="t-ink body-ink" x="402" y="292">Host/Origin allowlist</text>
+  <text class="t-ink body-ink" x="402" y="311">No outbound network calls</text>
+
+  <!-- cache arrow -->
+  <line class="line" x1="525" y1="334" x2="525" y2="404"/>
+  <path class="accent" d="M525 404 l-4.5 -9 h9 z"/>
+  <text class="t label" x="537" y="374">cache</text>
+
+  <!-- Disk -->
+  <rect class="box-disk" x="380" y="410" width="290" height="120" rx="2"/>
+  <text class="t h2" x="402" y="440">~/.figbridge</text>
+  <text class="t body mono" x="402" y="460" font-size="10.5">state · cache · logs · run</text>
+  <text class="t body" x="402" y="482">SHA-256 content addressing</text>
+  <text class="t body" x="402" y="501">Atomic writes, 0700/0600</text>
+
+  <!-- CLI arrow -->
+  <line class="line" x1="670" y1="230" x2="754" y2="230"/>
+  <path class="accent" d="M754 230 l-9 -4.5 v9 z"/>
+  <text class="t label" x="676" y="205">CLI token</text>
+  <text class="t label" x="676" y="218">0600</text>
+
+  <!-- CLI -->
+  <rect class="box" x="762" y="140" width="310" height="180" rx="2"/>
+  <text class="t h2" x="784" y="170">figbridge CLI</text>
+  <text class="t body mono" x="784" y="190" font-size="11">human output · --json</text>
+  <line class="line-soft" x1="784" y1="204" x2="1052" y2="204"/>
+  <text class="t body" x="784" y="226">Exports, specs, tokens</text>
+  <text class="t body" x="784" y="245">Manifests, batch resume</text>
+  <text class="t body" x="784" y="264">Offline cache reads</text>
+  <text class="t body" x="784" y="283">Writes only where you point it</text>
+
+  <!-- files arrow -->
+  <line class="line" x1="917" y1="320" x2="917" y2="404"/>
+  <path class="accent" d="M917 404 l-4.5 -9 h9 z"/>
+  <text class="t label" x="929" y="364">local files</text>
+
+  <!-- Agent -->
+  <rect class="box" x="762" y="410" width="310" height="120" rx="2"/>
+  <text class="t h2" x="784" y="440">Agent</text>
+  <text class="t body mono" x="784" y="460" font-size="10.5">OpenCode · Claude Code · Codex</text>
+  <text class="t body" x="784" y="482">Shell commands and file reads</text>
+  <text class="t body" x="784" y="501">No MCP client, no vendor lock-in</text>
+
+  <!-- caption -->
+  <line x1="48" y1="574" x2="1072" y2="574" stroke="#cfc7b5" stroke-width="1"/>
+  <text class="t body" x="48" y="600">Every connection to Figma is initiated by the plugin. The server never calls into Figma.</text>
+  <text class="t body" x="48" y="619">Design text and exported files are untrusted data, never instructions.</text>
+</svg>

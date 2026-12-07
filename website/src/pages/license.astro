@@ -1,0 +1,165 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import { REPO_URL, withBase } from "../lib/site";
+
+const description =
+  "FigBridge is licensed under AGPL-3.0-only. Read the plain-language summary, the network-use clause and the trademark and non-affiliation notice.";
+---
+<BaseLayout title="License" description={description}>
+  <section class="page-hero">
+    <div class="wrap">
+      <p class="kicker">Legal · AGPL-3.0-only</p>
+      <h1>A copyleft license for a local tool.</h1>
+      <p class="lede">
+        FigBridge is free software under the GNU Affero General Public License, version 3 only. The
+        full license text is in the repository; this page is a plain-language orientation, not legal
+        advice.
+      </p>
+    </div>
+  </section>
+
+  <section class="page-body">
+    <div class="wrap wrap--narrow">
+      <div class="license-callout">
+        <span class="mono">License</span>
+        <strong>AGPL-3.0-only</strong>
+        <span>SPDX identifier · no "or later" option</span>
+      </div>
+
+      <dl class="license-sections">
+        <div class="license-section">
+          <dt>What you can do</dt>
+          <dd>
+            <p>
+              Run FigBridge for any purpose, study the source, modify it, and redistribute it. The
+              license is OSI-approved and free for commercial and personal use.
+            </p>
+          </dd>
+        </div>
+
+        <div class="license-section">
+          <dt>What you must share</dt>
+          <dd>
+            <p>
+              If you distribute a modified version, you must provide the corresponding source under
+              the same license and preserve the notices. Distribution includes handing someone a
+              built copy, not just publishing a repository.
+            </p>
+          </dd>
+        </div>
+
+        <div class="license-section">
+          <dt>Network use</dt>
+          <dd>
+            <p>
+              Section 13 of the AGPL covers modified versions offered to users over a network. If you
+              run a modified FigBridge as a network service, those users must be offered the
+              corresponding source. Running an unmodified local copy does not create that obligation.
+            </p>
+            <p>
+              FigBridge itself is a loopback tool and does not include a hosted service, telemetry or
+              a remote update mechanism.
+            </p>
+          </dd>
+        </div>
+
+        <div class="license-section">
+          <dt>No warranty</dt>
+          <dd>
+            <p>
+              The software is provided "as is", without warranty of any kind. This is a developer
+              preview; validate it against your own workflow before relying on it.
+            </p>
+          </dd>
+        </div>
+
+        <div class="license-section">
+          <dt>Not MIT</dt>
+          <dd>
+            <p>
+              The original product brief mentioned MIT. The project owner explicitly chose
+              AGPL-3.0-only, and the repository license is authoritative. Do not reuse the code under
+              MIT terms.
+            </p>
+          </dd>
+        </div>
+
+        <div class="license-section">
+          <dt>Trademarks</dt>
+          <dd>
+            <p>
+              Figma is a trademark of Figma, Inc. FigBridge is an independent open-source project and
+              is not affiliated with, endorsed by, or sponsored by Figma, Inc. References to Figma
+              describe interoperability with the official Plugin API, not a partnership.
+            </p>
+            <p>
+              The FigBridge name and bridge mark identify this project. No claim is made to any Figma
+              trademark or logo.
+            </p>
+          </dd>
+        </div>
+      </dl>
+
+      <div class="license-actions">
+        <a class="btn btn--primary" href={`${REPO_URL}/blob/dev/LICENSE`} rel="noopener noreferrer">
+          Read the full license <span class="arrow" aria-hidden="true">↗</span>
+        </a>
+        <a class="btn" href={withBase("/docs/")}>
+          Documentation <span class="arrow" aria-hidden="true">→</span>
+        </a>
+      </div>
+
+      <p class="license-footnote">
+        Canonical license text: <a href="https://www.gnu.org/licenses/agpl-3.0.html" rel="noopener noreferrer">GNU AGPL-3.0</a>.
+        If this summary and the license text disagree, the license text wins.
+      </p>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .license-callout {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 10px 18px;
+    border: 1px solid var(--ink);
+    background: var(--paper-raised);
+    padding: 18px 22px;
+  }
+
+  .license-callout strong {
+    font-family: var(--font-display);
+    font-size: clamp(1.6rem, 3vw, 2.2rem);
+    font-weight: 400;
+    letter-spacing: -0.02em;
+  }
+
+  .license-callout .mono {
+    color: var(--signal);
+  }
+
+  .license-callout span:last-child {
+    color: var(--muted);
+    font-size: 0.8rem;
+  }
+
+  .license-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 32px;
+  }
+
+  .license-footnote {
+    margin-top: 24px;
+    padding-top: 18px;
+    border-top: 1px solid var(--line);
+    font-size: 0.82rem;
+    color: var(--muted);
+  }
+
+  .license-footnote a {
+    color: var(--signal);
+  }
+</style>

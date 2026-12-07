@@ -1,0 +1,124 @@
+---
+import type { MarkdownHeading } from "astro";
+import BaseLayout from "./BaseLayout.astro";
+import DocsNav from "../components/DocsNav.astro";
+import Toc from "../components/Toc.astro";
+import { docNeighbours, docsHref } from "../lib/docs";
+import { editUrl, withBase } from "../lib/site";
+
+interface Props {
+  title: string;
+  description: string;
+  source: string;
+  readingMinutes: number;
+  headings: MarkdownHeading[];
+  slug: string;
+}
+
+const { title, description, source, readingMinutes, headings, slug } = Astro.props;
+const { previous, next } = docNeighbours(slug);
+const hasToc = headings.some((heading) => heading.depth === 2 || heading.depth === 3);
+---
+<BaseLayout title={title} description={description} type="article">
+  <div class="wrap docs-page">
+    <div class:list={["docs-layout", !hasToc && "docs-layout--no-toc"]}>
+      <aside class="docs-sidebar" aria-label="Documentation navigation">
+        <DocsNav current={slug} />
+      </aside>
+
+      <details class="docs-drawer">
+        <summary>Documentation index</summary>
+        <div class="docs-drawer-content">
+          <DocsNav current={slug} />
+        </div>
+      </details>
+
+      <div class="docs-main">
+        <nav class="breadcrumb" aria-label="Breadcrumb">
+          <a href={withBase("/")}>FigBridge</a>
+          <span aria-hidden="true">/</span>
+          <a href={withBase("/docs/")}>Docs</a>
+          <span aria-hidden="true">/</span>
+          <span aria-current="page">{title}</span>
+        </nav>
+
+        <h1 class="docs-title">{title}</h1>
+        {description && <p class="docs-description">{description}</p>}
+
+        <div class="docs-meta">
+          <span>{readingMinutes} min read</span>
+          <span>Source: docs/{source}</span>
+          <a href={editUrl(source)} rel="noopener noreferrer">Edit on GitHub ↗</a>
+        </div>
+
+        <Toc headings={headings} variant="mobile" />
+
+        <article class="prose">
+          <slot />
+        </article>
+
+        <nav class="docs-pager" aria-label="Documentation pages">
+          {
+            previous ? (
+              <a class="pager-link" href={docsHref(previous.slug)}>
+                <span class="pager-label">← Previous</span>
+                <span class="pager-title">{previous.title}</span>
+              </a>
+            ) : (
+              <span />
+            )
+          }
+          {
+            next ? (
+              <a class="pager-link pager-link--next" href={docsHref(next.slug)}>
+                <span class="pager-label">Next →</span>
+                <span class="pager-title">{next.title}</span>
+              </a>
+            ) : (
+              <span />
+            )
+          }
+        </nav>
+      </div>
+
+      {hasToc && <Toc headings={headings} variant="desktop" />}
+    </div>
+  </div>
+
+  <script>
+    const links = Array.from(
+      document.querySelectorAll<HTMLAnchorElement>(".docs-toc a, .toc-mobile a"),
+    );
+    const headings = Array.from(
+      document.querySelectorAll<HTMLElement>(".prose h2[id], .prose h3[id]"),
+    );
+
+    if (links.length > 0 && headings.length > 0 && "IntersectionObserver" in window) {
+      const setActive = (id: string): void => {
+        links.forEach((link) => {
+          const isActive = link.hash === `#${id}`;
+          link.classList.toggle("is-active", isActive);
+          if (isActive) {
+            link.setAttribute("aria-current", "location");
+          } else {
+            link.removeAttribute("aria-current");
+          }
+        });
+      };
+
+      const observer = new IntersectionObserver(
+        (entries) => {
+          const visible = entries
+            .filter((entry) => entry.isIntersecting)
+            .sort((a, b) => a.boundingClientRect.top - b.boundingClientRect.top);
+          if (visible[0]?.target instanceof HTMLElement && visible[0].target.id) {
+            setActive(visible[0].target.id);
+          }
+        },
+        { rootMargin: "-100px 0px -68% 0px", threshold: 0 },
+      );
+
+      headings.forEach((heading) => observer.observe(heading));
+    }
+  </script>
+</BaseLayout>

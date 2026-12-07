@@ -1,0 +1,17 @@
+/* TEAM */
+  Project: FigBridge
+  Maintainer: awbuilds and contributors
+  Location: localhost, everywhere useful
+
+/* SITE */
+  Standards: HTML5, CSS, TypeScript
+  Components: Astro 7
+  Output: static HTML
+  Fonts: system stack only
+  Analytics: none
+  Cookies: none
+  Telemetry: none
+
+/* LICENSE */
+  Code and documentation: AGPL-3.0-only
+  Figma is a trademark of Figma, Inc. No affiliation implied.

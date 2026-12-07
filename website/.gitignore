@@ -1,0 +1,5 @@
+# Generated at build time by scripts/sync-docs.mjs
+src/content/docs/
+src/content/changelog/
+src/generated/
+public/docs/

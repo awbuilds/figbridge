@@ -1,0 +1,48 @@
+{
+  "schemaVersion": 1,
+  "generator": "figbridge",
+  "version": "0.0.1",
+  "nodeId": "demo:1",
+  "name": "Home",
+  "pageId": "demo:0",
+  "pageName": "01 Light",
+  "theme": "light",
+  "device": "phone",
+  "category": "demo",
+  "source": "synthetic fixture (not a live Figma export)",
+  "exportedAt": "2026-12-07T00:00:00.000Z",
+  "specFormat": 1,
+  "fingerprint": "6deaa4d277203f6d979f41976e1e2285c67bc8612cb36c7a42e87a4ce462f9e9",
+  "files": [
+    {
+      "path": "design.json",
+      "kind": "design",
+      "mime": "application/json"
+    },
+    {
+      "path": "preview.png",
+      "kind": "png",
+      "mime": "image/png"
+    },
+    {
+      "path": "spec.md",
+      "kind": "spec",
+      "mime": "text/markdown"
+    },
+    {
+      "path": "supplement.json",
+      "kind": "supplement",
+      "mime": "application/json"
+    },
+    {
+      "path": "assets/heart.svg",
+      "kind": "asset",
+      "mime": "image/svg+xml"
+    },
+    {
+      "path": "assets/wallet.svg",
+      "kind": "asset",
+      "mime": "image/svg+xml"
+    }
+  ]
+}

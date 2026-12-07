@@ -1,0 +1,122 @@
+---
+import Seo from "../components/Seo.astro";
+import SiteHeader from "../components/SiteHeader.astro";
+import SiteFooter from "../components/SiteFooter.astro";
+import "../styles/global.css";
+import "../styles/pages.css";
+import { withBase } from "../lib/site";
+
+interface Props {
+  title: string;
+  description: string;
+  type?: "website" | "article";
+  noindex?: boolean;
+  jsonLd?: Record<string, unknown>;
+}
+
+const { title, description, type = "website", noindex = false, jsonLd } = Astro.props;
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="generator" content={Astro.generator} />
+    <meta name="theme-color" content="#f2eee3" />
+    <meta name="color-scheme" content="light" />
+    <Seo title={title} description={description} type={type} noindex={noindex} jsonLd={jsonLd} />
+    <link rel="icon" href={withBase("/favicon.svg")} type="image/svg+xml" />
+    <link rel="apple-touch-icon" href={withBase("/favicon.svg")} />
+    <slot name="head" />
+  </head>
+  <body>
+    <a class="skip-link" href="#main-content">Skip to content</a>
+    <SiteHeader />
+    <main id="main-content" tabindex="-1">
+      <slot />
+    </main>
+    <SiteFooter />
+
+    <script>
+      const COPY_LABEL = "Copy";
+      const COPY_FAILED = "Copy failed";
+      const COPIED = "Copied";
+
+      function fallbackCopy(text: string): boolean {
+        const field = document.createElement("textarea");
+        field.value = text;
+        field.setAttribute("readonly", "");
+        field.style.position = "fixed";
+        field.style.top = "-1000px";
+        field.style.opacity = "0";
+        document.body.appendChild(field);
+        field.select();
+        let copied = false;
+        try {
+          copied = document.execCommand("copy");
+        } catch {
+          copied = false;
+        } finally {
+          field.remove();
+        }
+        return copied;
+      }
+
+      async function copyText(text: string): Promise<void> {
+        if (!text) throw new Error("Nothing to copy");
+        if (navigator.clipboard && window.isSecureContext) {
+          await navigator.clipboard.writeText(text);
+          return;
+        }
+        if (!fallbackCopy(text)) throw new Error("Clipboard unavailable");
+      }
+
+      function resetLabel(button: HTMLButtonElement, label: string): void {
+        window.setTimeout(() => {
+          button.textContent = label;
+        }, 1800);
+      }
+
+      function addCodeButtons(): void {
+        document.querySelectorAll<HTMLElement>(".prose pre").forEach((pre) => {
+          if (pre.querySelector(".copy-btn")) return;
+          const button = document.createElement("button");
+          button.type = "button";
+          button.className = "copy-btn";
+          button.dataset.copy = "closest-pre";
+          button.textContent = COPY_LABEL;
+          button.setAttribute("aria-label", "Copy code to clipboard");
+          pre.appendChild(button);
+        });
+      }
+
+      document.addEventListener("click", (event) => {
+        const target = event.target;
+        if (!(target instanceof Element)) return;
+        const button = target.closest<HTMLButtonElement>("[data-copy]");
+        if (!button) return;
+
+        const key = button.dataset.copy;
+        let text = "";
+        if (key === "closest-pre") {
+          text = button.closest("pre")?.querySelector("code")?.textContent ?? "";
+        } else if (key) {
+          text = document.getElementById(key)?.textContent ?? "";
+        }
+        if (!text) return;
+
+        copyText(text)
+          .then(() => {
+            button.textContent = COPIED;
+            resetLabel(button, COPY_LABEL);
+          })
+          .catch(() => {
+            button.textContent = COPY_FAILED;
+            resetLabel(button, COPY_LABEL);
+          });
+      });
+
+      addCodeButtons();
+    </script>
+  </body>
+</html>

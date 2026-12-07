@@ -1,0 +1,41 @@
+{
+  "name": "@figbridge/cli",
+  "version": "0.0.1",
+  "private": true,
+  "description": "The figbridge command-line interface for local Figma design extraction.",
+  "license": "AGPL-3.0-only",
+  "type": "module",
+  "main": "./dist/index.js",
+  "bin": {
+    "figbridge": "./dist/index.js"
+  },
+  "files": [
+    "dist"
+  ],
+  "engines": {
+    "node": ">=22.23.4"
+  },
+  "scripts": {
+    "build": "tsc -b",
+    "test": "vitest run --passWithNoTests"
+  },
+  "dependencies": {
+    "@figbridge/bridge-server": "0.0.1",
+    "@figbridge/shared": "0.0.1",
+    "commander": "^15.1.0",
+    "picocolors": "^1.1.1",
+    "picomatch": "^4.0.7"
+  },
+  "devDependencies": {
+    "@types/picomatch": "^4.0.3"
+  },
+  "author": "AW Builds",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/awbuilds/figbridge.git"
+  },
+  "bugs": {
+    "url": "https://github.com/awbuilds/figbridge/issues"
+  },
+  "homepage": "https://awbuilds.github.io/figbridge/"
+}

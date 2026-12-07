@@ -1,0 +1,60 @@
+---
+import Mark from "./Mark.astro";
+import { PROTOCOL_VERSION, REPO_URL, VERSION, withBase } from "../lib/site";
+import { docs } from "../lib/docs";
+
+const hasDoc = (slug: string): boolean => docs.some((doc) => doc.slug === slug);
+---
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <a class="brand" href={withBase("/")} aria-label="FigBridge home">
+          <Mark class="brand-mark" />
+          <span class="brand-name">FigBridge</span>
+        </a>
+        <p class="footer-tagline">
+          A local-first, read-only bridge from Figma Desktop to the coding agent you already use.
+        </p>
+        <span class="footer-badge">Developer preview · v{VERSION}</span>
+      </div>
+
+      <div class="footer-col">
+        <h2>Product</h2>
+        <ul>
+          <li><a href={withBase("/docs/")}>Documentation</a></li>
+          <li><a href={withBase("/changelog/")}>Changelog</a></li>
+          <li><a href={withBase("/license/")}>License</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h2>Project</h2>
+        <ul>
+          <li><a href={REPO_URL} rel="noopener noreferrer">Source code</a></li>
+          {hasDoc("architecture") && <li><a href={withBase("/docs/architecture/")}>Architecture</a></li>}
+          {hasDoc("protocol") && <li><a href={withBase("/docs/protocol/")}>Protocol v1</a></li>}
+          <li><a href={`${REPO_URL}/issues`} rel="noopener noreferrer">Issues</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h2>Legal</h2>
+        <ul>
+          <li><a href={withBase("/license/")}>AGPL-3.0-only</a></li>
+          <li><a href={`${REPO_URL}/blob/dev/LICENSE`} rel="noopener noreferrer">License text</a></li>
+          <li><a href={withBase("/license/")}>Trademark notice</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <p>
+        © 2026 FigBridge contributors. Licensed under AGPL-3.0-only. Figma is a trademark of
+        Figma, Inc. This independent project is not affiliated with, endorsed by, or sponsored by
+        Figma, Inc.
+      </p>
+      <p class="mono">v{VERSION} · protocol v{PROTOCOL_VERSION} · no telemetry</p>
+    </div>
+  </div>
+</footer>

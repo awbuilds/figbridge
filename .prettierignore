@@ -1,0 +1,12 @@
+node_modules
+dist
+coverage
+website/dist
+website/.astro
+website/src/content/docs
+examples/demo/designs
+examples/demo/home
+package-lock.json
+*.tsbuildinfo
+docs/PRD.md
+docs/assets/

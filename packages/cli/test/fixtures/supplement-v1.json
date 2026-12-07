@@ -1,0 +1,105 @@
+{
+  "schemaVersion": 1,
+  "nodeId": "3:106",
+  "pageId": "0:1",
+  "styleMap": {
+    "S:1": {
+      "id": "S:1",
+      "name": "Brand/Primary",
+      "styleType": "PAINT",
+      "paints": [
+        {
+          "type": "SOLID",
+          "color": {
+            "r": 0.2,
+            "g": 0.4,
+            "b": 1
+          }
+        }
+      ]
+    },
+    "S:2": {
+      "id": "S:2",
+      "name": "Text/Primary",
+      "styleType": "TEXT",
+      "fontName": {
+        "family": "Inter",
+        "style": "Regular"
+      },
+      "fontSize": 24,
+      "fontWeight": 400
+    }
+  },
+  "variableMap": {
+    "VariableID:1": {
+      "id": "VariableID:1",
+      "name": "color/brand/primary",
+      "collectionId": "VariableCollectionId:1",
+      "resolvedType": "COLOR",
+      "valuesByMode": {
+        "1:0": {
+          "r": 0.2,
+          "g": 0.4,
+          "b": 1
+        }
+      }
+    }
+  },
+  "boundVariables": {
+    "fills": [
+      {
+        "variableId": "VariableID:1",
+        "variableName": "color/brand/primary",
+        "resolvedType": "COLOR"
+      }
+    ]
+  },
+  "styledTextSegments": [
+    {
+      "start": 0,
+      "end": 12,
+      "characters": "Welcome back",
+      "fontName": {
+        "family": "Inter",
+        "style": "Regular"
+      },
+      "fontWeight": 400,
+      "fontSize": 24,
+      "lineHeight": 32,
+      "fills": [
+        {
+          "type": "SOLID",
+          "color": {
+            "r": 0.067,
+            "g": 0.094,
+            "b": 0.153
+          }
+        }
+      ]
+    }
+  ],
+  "mainComponent": {
+    "id": "1:2",
+    "name": "Button/Primary",
+    "type": "COMPONENT"
+  },
+  "reactions": [
+    {
+      "nodeId": "3:110",
+      "nodeName": "Primary Button",
+      "pageId": "0:1",
+      "trigger": {
+        "type": "ON_CLICK"
+      },
+      "actions": [
+        {
+          "type": "NODE",
+          "destinationId": "3:200",
+          "navigation": "NAVIGATE"
+        }
+      ]
+    }
+  ],
+  "unsupported": ["Image fills are not exposed for this synthetic fixture."],
+  "warnings": []
+}

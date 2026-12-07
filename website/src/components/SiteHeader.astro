@@ -1,0 +1,35 @@
+---
+import Mark from "./Mark.astro";
+import { REPO_URL, VERSION, withBase } from "../lib/site";
+
+const path = Astro.url.pathname;
+const isDocs = path.includes("/docs");
+const isChangelog = path.includes("/changelog");
+const isLicense = path.includes("/license");
+---
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href={withBase("/")} aria-label="FigBridge home">
+      <Mark class="brand-mark" />
+      <span class="brand-name">FigBridge</span>
+      <span class="brand-version">v{VERSION}</span>
+    </a>
+
+    <nav class="site-nav" aria-label="Primary">
+      <a href={withBase("/docs/")} aria-current={isDocs ? "page" : undefined}>Docs</a>
+      <a href={withBase("/changelog/")} aria-current={isChangelog ? "page" : undefined}>Changelog</a>
+      <a href={withBase("/license/")} aria-current={isLicense ? "page" : undefined}>License</a>
+      <a class="external" href={REPO_URL} rel="noopener noreferrer">GitHub</a>
+    </nav>
+
+    <details class="nav-drawer">
+      <summary aria-label="Open navigation menu">Menu</summary>
+      <div class="nav-drawer-panel">
+        <a href={withBase("/docs/")} aria-current={isDocs ? "page" : undefined}>Docs</a>
+        <a href={withBase("/changelog/")} aria-current={isChangelog ? "page" : undefined}>Changelog</a>
+        <a href={withBase("/license/")} aria-current={isLicense ? "page" : undefined}>License</a>
+        <a href={REPO_URL} rel="noopener noreferrer">GitHub ↗</a>
+      </div>
+    </details>
+  </div>
+</header>

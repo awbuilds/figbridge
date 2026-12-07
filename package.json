@@ -1,0 +1,77 @@
+{
+  "name": "figbridge",
+  "version": "0.0.1",
+  "private": true,
+  "description": "Local-first bridge that lets AI coding agents read Figma designs without MCP, REST tokens, or cloud services.",
+  "license": "AGPL-3.0-only",
+  "type": "module",
+  "engines": {
+    "node": ">=22.23.4",
+    "npm": ">=10"
+  },
+  "workspaces": [
+    "packages/*",
+    "website"
+  ],
+  "scripts": {
+    "build": "npm run build:shared && npm run build:server && npm run build:cli && npm run build:plugin",
+    "build:shared": "tsc -b packages/shared",
+    "build:server": "tsc -b packages/bridge-server",
+    "build:cli": "tsc -b packages/cli",
+    "build:plugin": "npm run build -w @figbridge/figma-plugin",
+    "clean": "node scripts/clean.mjs",
+    "dev": "npm run build && node packages/cli/dist/index.js",
+    "figbridge": "node packages/cli/dist/index.js",
+    "lint": "eslint .",
+    "lint:fix": "eslint . --fix",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "typecheck": "tsc -b && tsc -p packages/figma-plugin/tsconfig.json --noEmit",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "test:coverage": "vitest run --coverage",
+    "test:e2e": "vitest run --config vitest.e2e.config.ts",
+    "validate:manifest": "node scripts/validate-manifest.mjs",
+    "site:dev": "npm run dev -w @figbridge/website",
+    "site:build": "npm run build -w @figbridge/website",
+    "site:preview": "npm run preview -w @figbridge/website",
+    "demo:generate": "node scripts/generate-demo.mjs"
+  },
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "@types/node": "^26.6.11",
+    "@vitest/coverage-v8": "^5.1.2",
+    "eslint": "^10.16.0",
+    "eslint-config-prettier": "^10.1.9",
+    "globals": "^17.15.0",
+    "prettier": "^3.10.2",
+    "typescript": "~6.0.3",
+    "typescript-eslint": "^8.74.0",
+    "vitest": "^5.1.2"
+  },
+  "allowScripts": {
+    "esbuild@0.28.2": true
+  },
+  "author": "AW Builds",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/awbuilds/figbridge.git"
+  },
+  "bugs": {
+    "url": "https://github.com/awbuilds/figbridge/issues"
+  },
+  "homepage": "https://awbuilds.github.io/figbridge/",
+  "keywords": [
+    "figma",
+    "figma-plugin",
+    "design-to-code",
+    "ai-agents",
+    "opencode",
+    "claude-code",
+    "codex",
+    "design-tokens",
+    "local-first",
+    "typescript"
+  ],
+  "packageManager": "npm@11.20.0"
+}

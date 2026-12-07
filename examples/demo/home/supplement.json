@@ -1,0 +1,131 @@
+{
+  "schemaVersion": 1,
+  "nodeId": "demo:1",
+  "pageId": "demo:0",
+  "styleMap": {
+    "style/surface-cream": {
+      "id": "style/surface-cream",
+      "name": "surface/cream",
+      "styleType": "PAINT",
+      "paints": [
+        {
+          "type": "SOLID",
+          "visible": true,
+          "color": {
+            "r": 0.9803921568627451,
+            "g": 0.9686274509803922,
+            "b": 0.9490196078431372
+          }
+        }
+      ]
+    },
+    "style/surface-forest": {
+      "id": "style/surface-forest",
+      "name": "surface/forest",
+      "styleType": "PAINT",
+      "paints": [
+        {
+          "type": "SOLID",
+          "visible": true,
+          "color": {
+            "r": 0.1450980392156863,
+            "g": 0.23137254901960785,
+            "b": 0.20392156862745098
+          }
+        }
+      ]
+    },
+    "text/body": {
+      "id": "text/body",
+      "name": "text/body",
+      "styleType": "TEXT",
+      "fontName": {
+        "family": "Inter",
+        "style": "Regular"
+      },
+      "fontSize": 14
+    },
+    "text/heading": {
+      "id": "text/heading",
+      "name": "text/heading",
+      "styleType": "TEXT",
+      "fontName": {
+        "family": "Inter",
+        "style": "SemiBold"
+      },
+      "fontSize": 22
+    }
+  },
+  "variableMap": {
+    "var/color/sage": {
+      "id": "var/color/sage",
+      "name": "color/sage",
+      "collectionId": "var/collection/brand",
+      "resolvedType": "COLOR",
+      "valuesByMode": {
+        "var/mode/light": {
+          "r": 0.259,
+          "g": 0.502,
+          "b": 0.424,
+          "a": 1
+        }
+      }
+    }
+  },
+  "boundVariables": {
+    "fills": [
+      {
+        "variableId": "var/color/sage",
+        "variableName": "color/sage",
+        "collectionName": "brand",
+        "resolvedType": "COLOR",
+        "value": {
+          "r": 0.259,
+          "g": 0.502,
+          "b": 0.424,
+          "a": 1
+        }
+      }
+    ]
+  },
+  "styledTextSegments": [
+    {
+      "start": 0,
+      "end": 18,
+      "characters": "Good morning, Asha",
+      "fontName": {
+        "family": "Inter",
+        "style": "SemiBold"
+      },
+      "fontWeight": 600,
+      "fontSize": 18,
+      "lineHeight": 24,
+      "letterSpacing": 0,
+      "textCase": "ORIGINAL",
+      "textDecoration": "NONE"
+    }
+  ],
+  "reactions": [
+    {
+      "nodeId": "demo:30",
+      "nodeName": "Add expense",
+      "pageId": "demo:0",
+      "trigger": {
+        "type": "ON_CLICK"
+      },
+      "actions": [
+        {
+          "type": "NODE",
+          "destinationId": "demo:40",
+          "navigation": "NAVIGATE"
+        }
+      ]
+    }
+  ],
+  "componentProperties": {},
+  "variantProperties": {},
+  "unsupported": [
+    "This synthetic demo fixture does not include real image bytes or prototype transitions."
+  ],
+  "warnings": []
+}

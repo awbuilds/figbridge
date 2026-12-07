@@ -1,0 +1,102 @@
+{
+  "schemaVersion": 1,
+  "name": "babyspend",
+  "description": "Export profile for the BabySpend Figma file. Counts come from the original PRD and are intentionally verified at run time; the profiler reports actual vs expected instead of assuming them.",
+  "categories": [
+    {
+      "id": "light",
+      "label": "Light mode phone screens",
+      "page": "01*",
+      "include": ["*"],
+      "exclude": ["*prototype*", "*copy*", "*scenario*"],
+      "device": "phone",
+      "theme": "light",
+      "formats": ["json", "png", "svg"],
+      "pngScale": 2,
+      "output": "light"
+    },
+    {
+      "id": "dark",
+      "label": "Dark mode phone screens",
+      "page": "02*",
+      "include": ["*"],
+      "exclude": ["*prototype*", "*copy*", "*scenario*"],
+      "device": "phone",
+      "theme": "dark",
+      "formats": ["json", "png", "svg"],
+      "pngScale": 2,
+      "output": "dark"
+    },
+    {
+      "id": "tablet",
+      "label": "Tablet portrait layouts",
+      "page": "03*",
+      "include": ["*tablet*"],
+      "exclude": ["*landscape*", "*prototype*", "*copy*"],
+      "device": "tablet-portrait",
+      "theme": "light",
+      "formats": ["json", "png", "svg"],
+      "pngScale": 2,
+      "output": "tablet"
+    },
+    {
+      "id": "landscape",
+      "label": "Landscape layouts",
+      "page": "03*",
+      "include": ["*landscape*"],
+      "exclude": ["*prototype*", "*copy*"],
+      "device": "tablet-landscape",
+      "theme": "light",
+      "formats": ["json", "png", "svg"],
+      "pngScale": 2,
+      "output": "landscape"
+    },
+    {
+      "id": "website-desktop",
+      "label": "Website desktop pages",
+      "page": "03*",
+      "include": ["*desktop*"],
+      "exclude": ["*mobile*", "*prototype*", "*copy*"],
+      "device": "desktop-web",
+      "theme": "light",
+      "formats": ["json", "png", "svg"],
+      "pngScale": 2,
+      "output": "website/desktop"
+    },
+    {
+      "id": "website-mobile",
+      "label": "Website mobile pages",
+      "page": "03*",
+      "include": ["*mobile*"],
+      "exclude": ["*desktop*", "*prototype*", "*copy*"],
+      "device": "mobile-web",
+      "theme": "light",
+      "formats": ["json", "png", "svg"],
+      "pngScale": 2,
+      "output": "website/mobile"
+    }
+  ],
+  "exclude": {
+    "namePatterns": ["*prototype*", "*copy*", "*scenario*"],
+    "nodeTypes": ["SLICE", "COMPONENT", "COMPONENT_SET"]
+  },
+  "expected": {
+    "light": 126,
+    "dark": 126,
+    "tablet": 8,
+    "landscape": 8,
+    "website-desktop": 6,
+    "website-mobile": 6
+  },
+  "defaults": {
+    "includeSupplement": true,
+    "includeStyles": true,
+    "includeVariables": true,
+    "includePrototype": true,
+    "assetStrategy": "images",
+    "pngScale": 2
+  },
+  "output": {
+    "root": "designs"
+  }
+}

@@ -1,0 +1,33 @@
+{
+  "name": "@figbridge/figma-plugin",
+  "version": "0.0.1",
+  "private": true,
+  "description": "FigBridge development plugin for Figma Desktop.",
+  "license": "AGPL-3.0-only",
+  "type": "module",
+  "scripts": {
+    "build": "node scripts/build.mjs --minify",
+    "watch": "node scripts/build.mjs --watch --minify",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "test": "vitest run",
+    "test:watch": "vitest"
+  },
+  "dependencies": {
+    "@figbridge/shared": "0.0.1",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@figma/plugin-typings": "^1.143.0",
+    "esbuild": "^0.28.2",
+    "happy-dom": "^20.0.0"
+  },
+  "author": "AW Builds",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/awbuilds/figbridge.git"
+  },
+  "bugs": {
+    "url": "https://github.com/awbuilds/figbridge/issues"
+  },
+  "homepage": "https://awbuilds.github.io/figbridge/"
+}

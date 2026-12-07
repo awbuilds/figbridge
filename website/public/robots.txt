@@ -1,0 +1,5 @@
+# FigBridge — static documentation site
+User-agent: *
+Allow: /
+
+Sitemap: https://awbuilds.github.io/figbridge/sitemap-index.xml

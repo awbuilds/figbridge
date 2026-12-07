@@ -1,0 +1,328 @@
+---
+interface Props {
+  caption?: string;
+}
+
+const {
+  caption = "Illustrative diagram — not a screenshot. All traffic stays on loopback.",
+} = Astro.props;
+---
+<figure class="hero-instrument">
+  <div class="instrument-head">
+    <span><strong>Fig. 01</strong> — the bridge</span>
+    <span class="instrument-status">local</span>
+  </div>
+
+  <div class="instrument-canvas">
+    <div class="hero-flow">
+      <svg
+        class="bridge-art"
+        viewBox="0 0 400 460"
+        preserveAspectRatio="none"
+        aria-hidden="true"
+        focusable="false"
+      >
+        <g class="frame-ticks">
+          <path d="M10 18v-8h8M390 18v-8h-8M10 442v8h8M390 442v8h-8" />
+        </g>
+        <g class="bridge-cable">
+          <path d="M8 330 Q200 120 392 330" />
+          <path d="M80 263v67M140 234v96M200 225v105M260 234v96M320 263v67" />
+        </g>
+        <g class="bridge-deck">
+          <path d="M8 330h384M8 336h384" />
+          <path d="M36 180v156M364 180v156" />
+          <path d="M26 180h20M354 180h20" />
+        </g>
+        <g class="bridge-packet">
+          <path d="M8 330 Q200 120 392 330" />
+          <path d="M8 330 Q200 120 392 330" />
+        </g>
+      </svg>
+
+      <div class="flow-station station-figma">
+        <div class="station-label"><span>01 · Figma Desktop</span><span>read-only</span></div>
+        <div class="station-main">
+          <span class="station-name">03 Home</span>
+          <span class="station-meta">node 3:106 · 390 × 844</span>
+        </div>
+      </div>
+
+      <div class="flow-link" aria-hidden="true">
+        <span>long-poll · 25 s</span>
+      </div>
+
+      <div class="flow-station station-server">
+        <div class="station-label"><span>02 · Localhost</span><span>bridge</span></div>
+        <div class="station-main station-main--stack">
+          <span class="station-url">127.0.0.1:3846</span>
+          <span class="station-meta">session auth · job queue · artifact cache</span>
+        </div>
+      </div>
+
+      <svg
+        class="flow-split"
+        viewBox="0 0 400 34"
+        preserveAspectRatio="none"
+        aria-hidden="true"
+        focusable="false"
+      >
+        <path d="M200 0v8" />
+        <path d="M200 8C200 26 152 18 152 34" />
+        <path d="M200 8C200 26 248 18 248 34" />
+        <path d="M148 30l4 6 4-6M244 30l4 6 4-6" class="arrow-head" />
+      </svg>
+
+      <div class="flow-lower">
+        <div class="flow-station">
+          <div class="station-label"><span>03 · Cache</span><span>on disk</span></div>
+          <div class="station-main station-main--stack">
+            <span class="station-name station-name--mono">~/.figbridge</span>
+            <span class="station-meta">SHA-256 · atomic writes · 24 h sessions</span>
+          </div>
+        </div>
+        <div class="flow-station">
+          <div class="station-label"><span>04 · Agent</span><span>any shell</span></div>
+          <div class="station-main station-main--stack">
+            <span class="station-name station-name--mono">spec.md</span>
+            <span class="station-meta">design.json · preview.png · assets/</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <figcaption class="instrument-caption">
+    <span>{caption}</span>
+    <span>protocol v1</span>
+  </figcaption>
+</figure>
+
+<style>
+  .hero-flow {
+    position: relative;
+    display: grid;
+    gap: 0;
+    isolation: isolate;
+  }
+
+  .bridge-art {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    z-index: -1;
+    opacity: 0.82;
+    pointer-events: none;
+  }
+
+  .frame-ticks path,
+  .bridge-deck path {
+    fill: none;
+    stroke: var(--line-strong);
+    stroke-width: 1;
+    vector-effect: non-scaling-stroke;
+  }
+
+  .bridge-cable path {
+    fill: none;
+    stroke: var(--line-strong);
+    stroke-width: 0.8;
+    opacity: 0.55;
+    vector-effect: non-scaling-stroke;
+  }
+
+  .bridge-packet path {
+    fill: none;
+    stroke: var(--signal);
+    stroke-width: 1.3;
+    stroke-dasharray: 2 54;
+    stroke-linecap: round;
+    vector-effect: non-scaling-stroke;
+    animation: cross 5.5s linear infinite;
+  }
+
+  .bridge-packet path + path {
+    stroke-dasharray: 2 76;
+    animation-delay: -2.7s;
+    animation-duration: 7.5s;
+  }
+
+  @keyframes cross {
+    from {
+      stroke-dashoffset: 0;
+    }
+    to {
+      stroke-dashoffset: -280;
+    }
+  }
+
+  .flow-station {
+    position: relative;
+    z-index: 1;
+    border: 1px solid var(--line-strong);
+    background: var(--paper-raised);
+    padding: 10px 12px 12px;
+  }
+
+  .station-figma {
+    width: 90%;
+  }
+
+  .station-server {
+    width: 78%;
+    margin-inline: auto;
+    border-color: var(--ink);
+    box-shadow: 5px 5px 0 -1px var(--paper-deep);
+  }
+
+  .station-label {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 10px;
+    font-family: var(--font-mono);
+    font-size: 8.5px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--muted);
+    padding-bottom: 7px;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .station-label span:first-child {
+    color: var(--signal);
+  }
+
+  .station-main {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 8px 18px;
+    margin-top: 9px;
+    flex-wrap: wrap;
+  }
+
+  .station-main--stack {
+    display: grid;
+    gap: 2px;
+  }
+
+  .station-name {
+    font-family: var(--font-display);
+    font-size: 1.22rem;
+    line-height: 1.1;
+    letter-spacing: -0.015em;
+    color: var(--ink);
+  }
+
+  .station-name--mono {
+    font-family: var(--font-mono);
+    font-size: 0.86rem;
+    letter-spacing: 0.01em;
+  }
+
+  .station-url {
+    font-family: var(--font-mono);
+    font-size: clamp(1.05rem, 2.2vw, 1.34rem);
+    letter-spacing: 0.02em;
+    color: var(--ink);
+    line-height: 1.2;
+  }
+
+  .station-meta {
+    font-family: var(--font-mono);
+    font-size: 8.5px;
+    letter-spacing: 0.04em;
+    color: var(--muted);
+    line-height: 1.5;
+  }
+
+  .flow-link {
+    position: relative;
+    height: 30px;
+    margin-left: 34px;
+  }
+
+  .flow-link::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 0;
+    bottom: 0;
+    border-left: 1px dashed var(--line-strong);
+  }
+
+  .flow-link::after {
+    content: "";
+    position: absolute;
+    left: -3px;
+    top: 0;
+    width: 5px;
+    height: 5px;
+    border-radius: 50%;
+    background: var(--signal);
+    box-shadow: 0 0 0 3px var(--paper-raised);
+  }
+
+  .flow-link span {
+    position: absolute;
+    left: 12px;
+    top: 50%;
+    transform: translateY(-50%);
+    font-family: var(--font-mono);
+    font-size: 8px;
+    letter-spacing: 0.09em;
+    text-transform: uppercase;
+    color: var(--muted);
+    white-space: nowrap;
+  }
+
+  .flow-split {
+    width: 100%;
+    height: 28px;
+    overflow: visible;
+  }
+
+  .flow-split path {
+    fill: none;
+    stroke: var(--line-strong);
+    stroke-width: 1;
+    stroke-dasharray: 3 4;
+    vector-effect: non-scaling-stroke;
+  }
+
+  .flow-split .arrow-head {
+    stroke-dasharray: none;
+    stroke: var(--signal);
+  }
+
+  .flow-lower {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+
+  .flow-lower .flow-station {
+    background: var(--paper);
+  }
+
+  @media (max-width: 400px) {
+    .station-figma,
+    .station-server {
+      width: 100%;
+    }
+
+    .flow-link {
+      margin-left: 26px;
+    }
+
+    .flow-lower {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    .flow-split {
+      display: none;
+    }
+  }
+</style>

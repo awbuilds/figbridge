@@ -1,0 +1,7 @@
+{
+  "site": "https://awbuilds.github.io",
+  "base": "/figbridge",
+  "repo": "https://github.com/awbuilds/figbridge",
+  "version": "0.0.1",
+  "protocolVersion": 1
+}

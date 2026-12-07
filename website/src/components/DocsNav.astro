@@ -1,0 +1,35 @@
+---
+import { docs, docsHref, groupedDocs } from "../lib/docs";
+import { REPO_URL } from "../lib/site";
+
+interface Props {
+  current?: string;
+}
+
+const { current } = Astro.props;
+const sections = groupedDocs(docs);
+---
+<nav aria-label="Documentation">
+  {
+    sections.map(({ group, items }) => (
+      <div class="docs-nav-group">
+        <h2>{group.label}</h2>
+        <ul>
+          {items.map((doc) => (
+            <li>
+              <a
+                href={docsHref(doc.slug)}
+                aria-current={doc.slug === current ? "page" : undefined}
+              >
+                {doc.title}
+              </a>
+            </li>
+          ))}
+        </ul>
+      </div>
+    ))
+  }
+  <p class="docs-nav-note">
+    Source of truth: <a href={`${REPO_URL}/tree/dev/docs`} rel="noopener noreferrer">repository docs ↗</a>.
+  </p>
+</nav>

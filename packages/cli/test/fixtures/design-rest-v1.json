@@ -1,0 +1,208 @@
+{
+  "document": {
+    "id": "3:106",
+    "name": "Home / Light",
+    "type": "FRAME",
+    "absoluteBoundingBox": {
+      "x": 0,
+      "y": 0,
+      "width": 390,
+      "height": 844
+    },
+    "layoutMode": "VERTICAL",
+    "itemSpacing": 16,
+    "paddingTop": 24,
+    "paddingRight": 20,
+    "paddingBottom": 24,
+    "paddingLeft": 20,
+    "primaryAxisAlignItems": "MIN",
+    "counterAxisAlignItems": "CENTER",
+    "layoutSizingHorizontal": "FIXED",
+    "layoutSizingVertical": "FIXED",
+    "cornerRadius": 24,
+    "clipsContent": true,
+    "description": "Home screen for the synthetic test app.",
+    "fills": [
+      {
+        "type": "SOLID",
+        "visible": true,
+        "color": {
+          "r": 1,
+          "g": 1,
+          "b": 1
+        },
+        "opacity": 1
+      }
+    ],
+    "children": [
+      {
+        "id": "3:107",
+        "name": "Header",
+        "type": "FRAME",
+        "absoluteBoundingBox": {
+          "x": 20,
+          "y": 24,
+          "width": 350,
+          "height": 64
+        },
+        "layoutMode": "HORIZONTAL",
+        "itemSpacing": 12,
+        "fills": [],
+        "children": [
+          {
+            "id": "3:108",
+            "name": "Title",
+            "type": "TEXT",
+            "characters": "Welcome back",
+            "absoluteBoundingBox": {
+              "x": 20,
+              "y": 24,
+              "width": 220,
+              "height": 32
+            },
+            "style": {
+              "fontFamily": "Inter",
+              "fontStyle": "Regular",
+              "fontWeight": 400,
+              "fontSize": 24,
+              "lineHeightPx": 32,
+              "letterSpacing": 0,
+              "textAlignHorizontal": "LEFT"
+            },
+            "fills": [
+              {
+                "type": "SOLID",
+                "visible": true,
+                "color": {
+                  "r": 0.067,
+                  "g": 0.094,
+                  "b": 0.153
+                }
+              }
+            ],
+            "styles": {
+              "text": "S:2"
+            }
+          },
+          {
+            "id": "3:109",
+            "name": "Avatar",
+            "type": "ELLIPSE",
+            "absoluteBoundingBox": {
+              "x": 330,
+              "y": 24,
+              "width": 40,
+              "height": 40
+            },
+            "fills": [
+              {
+                "type": "SOLID",
+                "visible": true,
+                "color": {
+                  "r": 0.2,
+                  "g": 0.4,
+                  "b": 1
+                },
+                "opacity": 1
+              }
+            ],
+            "styles": {
+              "fill": "S:1"
+            }
+          }
+        ]
+      },
+      {
+        "id": "3:110",
+        "name": "Primary Button",
+        "type": "INSTANCE",
+        "componentId": "1:2",
+        "componentProperties": {
+          "Label": {
+            "type": "TEXT",
+            "value": "Continue"
+          }
+        },
+        "absoluteBoundingBox": {
+          "x": 20,
+          "y": 740,
+          "width": 350,
+          "height": 56
+        },
+        "cornerRadius": 16,
+        "fills": [
+          {
+            "type": "SOLID",
+            "visible": true,
+            "color": {
+              "r": 0.2,
+              "g": 0.4,
+              "b": 1
+            }
+          }
+        ],
+        "children": [
+          {
+            "id": "3:111",
+            "name": "Label",
+            "type": "TEXT",
+            "characters": "Continue",
+            "absoluteBoundingBox": {
+              "x": 150,
+              "y": 756,
+              "width": 90,
+              "height": 24
+            },
+            "style": {
+              "fontFamily": "Inter",
+              "fontStyle": "Medium",
+              "fontWeight": 500,
+              "fontSize": 16,
+              "lineHeightPx": 24
+            },
+            "fills": [
+              {
+                "type": "SOLID",
+                "visible": true,
+                "color": {
+                  "r": 1,
+                  "g": 1,
+                  "b": 1
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "3:112",
+        "name": "Chevron",
+        "type": "VECTOR",
+        "absoluteBoundingBox": {
+          "x": 20,
+          "y": 200,
+          "width": 16,
+          "height": 16
+        },
+        "fills": [
+          {
+            "type": "SOLID",
+            "visible": true,
+            "color": {
+              "r": 0.4,
+              "g": 0.4,
+              "b": 0.4
+            }
+          }
+        ]
+      }
+    ]
+  },
+  "components": {
+    "1:2": {
+      "key": "component-key-1",
+      "name": "Button/Primary",
+      "description": "Primary call to action"
+    }
+  }
+}

@@ -3,9 +3,11 @@
 ## Current state
 
 - Date: 2026-12-07
-- Branch: none yet. The working tree is deliberately uncommitted; do not initialise git,
-  commit or push until the project owner explicitly authorises it.
+- Branch: `dev` (pushed). `main` holds the bootstrap commit and is protected.
 - Version: 0.0.1 (developer preview)
+- Release state: PR #1 (`dev` → `main`) is open; `gate`, CodeQL, dependency review and
+  Windows/Linux/macOS verify jobs pass on head `143f962`. Awaiting explicit owner approval to
+  merge, then tag `v0.0.1` and publish the GitHub release.
 - Live Figma validation: **partially run** on 2026-12-07 against Figma Desktop 126.12.8 on
   macOS 27.2.1. Core reads, one screen export, tokens, offline reads and the 280-screen batch
   passed. Cancellation and an OpenCode implementation run remain pending.
@@ -124,22 +126,27 @@ Independent reviewer and security audits completed. Findings were fixed and regr
 - Offline `screens --all`, `screenshot` and `export-screen` succeeded from cache without a live
   export.
 - Inventory gap found: the 126 light/dark screens are nested 390×844 frames inside large board
-  frames. The plugin's screen scan was fixed to recurse through board frames and stop at
-  plausible screens (unit tests green); the plugin needs one reload to load this build.
-- The real page structure does **not** match the PRD's flat 280-screen assumption; the
-  BabySpend profile dry run must report actual counts.
+  frames. The plugin's screen scan now recurses through board frames and stops at plausible
+  screens; the live inventory reports 427 entries, including 280 target screens.
+- The real page structure is **not** the PRD's flat 280-screen layout, but the profile dry run
+  matched the expectation exactly: 126 light, 126 dark, 8 tablet, 8 landscape, 6 desktop web,
+  6 mobile web. Resume skipped the 126 prototype duplicates and non-screen frames.
+- The full live batch completed **280/280 with 0 failed** after resuming 137 rate-limited
+  items; output is 50 MB. A live rate-limit finding in the CLI (read budget 600/min, no retry)
+  was fixed: reads now retry HTTP 429 with backoff and the batch budget is 12,000/min.
+- CodeQL found 8 high-severity alerts on the first PR head. Fixed in `143f962`: unbiased
+  `randomInt` pairing codes, a fixed-interval job sweeper instead of a user-sized timer,
+  linear slug trimming, and backslash-aware Markdown/shell escaping. CodeQL is green.
 
 ## Pending
 
-- Reload the plugin once to load the nested-screen inventory fix.
-- Run the live `screens --all --refresh` count and the BabySpend profile dry run.
-- Complete the remaining manual checklist items (PNG comparison done visually; batch/cancel/
-  resume still pending).
-- Git/GitHub setup remains untouched. Use `docs/INTEGRATION_TESTS.md`; record date,
-  Figma version, OS and commit. Do not change ACCEPTANCE from pending until then.
-- Git/GitHub setup, branch protection, Pages deployment, the `v0.0.1` release and the
-  `dev → main` PR are deferred until the owner says go.
-- Social preview image must be uploaded manually in GitHub repository settings.
+- Merge PR #1 when the owner explicitly approves (do not auto-merge).
+- Tag `v0.0.1` on `main`, push the tag, publish the GitHub release and verify the plugin zip,
+  checksums, Pages deployment and live URLs.
+- Exercise cancellation (`IT-11`) and a larger cancel/resume test.
+- Run one agent implementation from exported files only and reference the output.
+- Manual Windows Figma Desktop run (CI builds and tests pass on Windows).
+- Upload the repository social preview image manually in GitHub settings.
 
 ## Decisions
 
@@ -155,7 +162,6 @@ Independent reviewer and security audits completed. Findings were fixed and regr
 
 ## Next recommended action
 
-Finish the audits and any fixes, then ask the owner to run the live Figma checklist. After that
-and explicit approval, initialise git, push the bootstrap `main`, develop on `dev`, open the
-`dev → main` PR (do not auto-merge), apply protection, merge when approved, tag `v0.0.1`,
-publish the GitHub release, deploy Pages and verify every published URL.
+Ask the owner to approve merging PR #1. After the merge, tag `v0.0.1` on `main`, push the tag,
+watch the release workflow, then verify the GitHub release assets, Pages deployment and the
+documented URLs. Keep the live Figma server/plugin session open during any further validation.

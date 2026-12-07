@@ -1,4 +1,5 @@
 import fs from "node:fs/promises";
+import os from "node:os";
 import path from "node:path";
 import { afterEach, describe, expect, it } from "vitest";
 import { BridgeError } from "@figbridge/shared";
@@ -67,7 +68,7 @@ describe("serve arguments", () => {
 
 describe("loopback enforcement", () => {
   it("refuses to bind a non-loopback host", async () => {
-    const home = await fs.mkdtemp(path.join(process.env.TMPDIR ?? "/tmp", "figbridge-host-"));
+    const home = await fs.mkdtemp(path.join(os.tmpdir(), "figbridge-host-"));
     await expect(createBridgeServer({ host: "0.0.0.0", home, logs: false })).rejects.toMatchObject({
       code: "FORBIDDEN",
     });
@@ -81,7 +82,7 @@ describe("loopback enforcement", () => {
 
   it("reports PORT_IN_USE for a taken port", async () => {
     const first = await server();
-    const home = await fs.mkdtemp(path.join(process.env.TMPDIR ?? "/tmp", "figbridge-port-"));
+    const home = await fs.mkdtemp(path.join(os.tmpdir(), "figbridge-port-"));
     const second = await createBridgeServer({
       home,
       port: first.bridge.getPort(),

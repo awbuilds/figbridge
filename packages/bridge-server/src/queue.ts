@@ -61,13 +61,13 @@ interface JobRecord {
   assigned: boolean;
   settled: boolean;
   artifacts: Map<string, QueuedArtifact>;
-  timer: NodeJS.Timeout | null;
   resolve: (outcome: JobOutcome) => void;
   promise: Promise<JobOutcome>;
 }
 
 const MAX_TOMBSTONES = 512;
 const MIN_JOB_TIMEOUT_MS = 100;
+const SWEEP_INTERVAL_MS = 250;
 
 /**
  * Bounded, session-scoped job queue with long-poll wakeups, hard deadlines and
@@ -79,9 +79,15 @@ export class JobQueue {
   private readonly inFlight = new Map<string, JobRecord>();
   private readonly waiters = new Map<string, Set<() => void>>();
   private readonly tombstones = new Map<string, Tombstone>();
+  private readonly sweeper: NodeJS.Timeout;
   private closed = false;
 
-  constructor(private readonly options: QueueOptions) {}
+  constructor(private readonly options: QueueOptions) {
+    // A fixed interval keeps every timer duration a constant; job deadlines are
+    // checked against their stored timestamps instead of one user-sized timer.
+    this.sweeper = setInterval(() => this.sweepExpired(), SWEEP_INTERVAL_MS);
+    this.sweeper.unref();
+  }
 
   get size(): number {
     return this.records.size;
@@ -122,12 +128,9 @@ export class JobQueue {
       assigned: false,
       settled: false,
       artifacts: new Map(),
-      timer: null,
       resolve: resolveOutcome,
       promise,
     };
-    record.timer = setTimeout(() => this.expire(job.id), timeoutMs);
-    record.timer.unref();
 
     this.records.set(job.id, record);
     const list = this.pending.get(job.sessionId) ?? [];
@@ -262,6 +265,7 @@ export class JobQueue {
 
   async close(): Promise<void> {
     this.closed = true;
+    clearInterval(this.sweeper);
     for (const record of [...this.records.values()]) {
       this.settle(record, { status: "cancelled", reason: "shutdown" });
     }
@@ -305,10 +309,6 @@ export class JobQueue {
   private settle(record: JobRecord, outcome: JobOutcomeBody): void {
     if (record.settled) return;
     record.settled = true;
-    if (record.timer !== null) {
-      clearTimeout(record.timer);
-      record.timer = null;
-    }
     this.records.delete(record.job.id);
     const sessionId = record.job.sessionId;
     if (this.inFlight.get(sessionId) === record) this.inFlight.delete(sessionId);
@@ -328,6 +328,16 @@ export class JobQueue {
     if (this.tombstones.size > MAX_TOMBSTONES) {
       const oldest = this.tombstones.keys().next().value;
       if (oldest !== undefined) this.tombstones.delete(oldest);
+    }
+  }
+
+  private sweepExpired(): void {
+    if (this.closed) return;
+    const now = Date.now();
+    for (const record of [...this.records.values()]) {
+      if (!record.settled && now >= Date.parse(record.job.deadlineAt)) {
+        this.expire(record.job.id);
+      }
     }
   }
 

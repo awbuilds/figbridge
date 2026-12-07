@@ -1,4 +1,4 @@
-import { createHash, randomBytes, timingSafeEqual } from "node:crypto";
+import { createHash, randomBytes, randomInt, timingSafeEqual } from "node:crypto";
 import fs from "node:fs/promises";
 import { CLI_TOKEN_BYTES, PAIRING_CODE_LENGTH } from "@figbridge/shared";
 import { BridgeError } from "@figbridge/shared";
@@ -64,11 +64,10 @@ export function pairingCodeHash(code: string): string {
 }
 
 export function generatePairingCode(): PairingCodeValue {
-  const bytes = randomBytes(PAIRING_CODE_LENGTH);
+  // randomInt() rejects biased values internally, unlike randomBytes() % length.
   let code = "";
   for (let index = 0; index < PAIRING_CODE_LENGTH; index += 1) {
-    const byte = bytes[index] ?? 0;
-    code += PAIRING_ALPHABET[byte % PAIRING_ALPHABET.length];
+    code += PAIRING_ALPHABET[randomInt(PAIRING_ALPHABET.length)];
   }
   return { code, formatted: formatPairingCode(code), hash: pairingCodeHash(code) };
 }

@@ -98,7 +98,7 @@ export async function loadPlanSource(
 }
 
 export function shellQuote(value: string): string {
-  return `"${value.replace(/"/g, '\\"')}"`;
+  return `"${value.replace(/\\/g, "\\\\").replace(/"/g, '\\"')}"`;
 }
 
 export function assertOfflineBatchAllowed(ctx: CliContext, dryRun: boolean): void {

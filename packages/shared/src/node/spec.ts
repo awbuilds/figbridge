@@ -962,6 +962,7 @@ function section(title: string, body: string): string {
 function mdCell(value: string): string {
   const br = "\u0000BR\u0000";
   return value
+    .replace(/\\/g, "\\\\")
     .replace(/<br\s*\/?>/gi, br)
     .replace(/(?<!\\)</g, "&lt;")
     .replace(/(?<!\\)>/g, "&gt;")

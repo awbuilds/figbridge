@@ -74,7 +74,8 @@ export function sanitizeFilename(
     .replace(/\p{Cc}/gu, "")
     .replace(/[\\/:*?"<>|]/g, "-")
     .replace(/\s+/g, " ")
-    .replace(/^[.\s]+|[.\s]+$/g, "")
+    .replace(/^[.\s]+/, "")
+    .replace(/[.\s]+$/, "")
     .slice(0, maxLength)
     .trim();
 
@@ -97,9 +98,10 @@ export function slugify(
     .replace(/[\u0300-\u036f]/g, "")
     .toLowerCase()
     .replace(/[^a-z0-9]+/g, "-")
-    .replace(/^-+|-+$/g, "")
+    .replace(/^-/, "")
+    .replace(/-$/, "")
     .slice(0, maxLength)
-    .replace(/-+$/g, "");
+    .replace(/-$/, "");
   return slug || fallback;
 }
 

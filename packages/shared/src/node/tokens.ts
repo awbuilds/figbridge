@@ -433,6 +433,10 @@ function buildCss(records: TokenRecord[]): string {
   return lines.join("\n");
 }
 
+function mdCell(value: string): string {
+  return value.replace(/\\/g, "\\\\").replace(/\|/g, "\\|").replace(/\r?\n/g, "<br>");
+}
+
 function buildMarkdown(records: TokenRecord[], warnings: string[]): string {
   const lines: string[] = [
     "# Design tokens",
@@ -459,10 +463,7 @@ function buildMarkdown(records: TokenRecord[], warnings: string[]): string {
               .map(([mode, modeValue]) => `${mode}: ${JSON.stringify(modeValue)}`)
               .join("<br>");
       lines.push(
-        `| ${record.path.join(" / ")} | ${record.type} | ${value.replace(/\|/g, "\\|")} | ${modes.replace(
-          /\|/g,
-          "\\|",
-        )} | ${record.source} |`,
+        `| ${mdCell(record.path.join(" / "))} | ${mdCell(record.type)} | ${mdCell(value)} | ${mdCell(modes)} | ${mdCell(record.source)} |`,
       );
     }
   }

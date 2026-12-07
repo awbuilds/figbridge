@@ -1,0 +1,38 @@
+{
+  "name": "@figbridge/shared",
+  "version": "0.0.1",
+  "private": true,
+  "description": "FigBridge protocol v1, shared types, schemas and local helpers.",
+  "license": "AGPL-3.0-only",
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    },
+    "./node": {
+      "types": "./dist/node.d.ts",
+      "import": "./dist/node.js"
+    }
+  },
+  "files": [
+    "dist"
+  ],
+  "engines": {
+    "node": ">=22.23.4"
+  },
+  "dependencies": {
+    "zod": "^4.6.7"
+  },
+  "author": "AW Builds",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/awbuilds/figbridge.git"
+  },
+  "bugs": {
+    "url": "https://github.com/awbuilds/figbridge/issues"
+  },
+  "homepage": "https://awbuilds.github.io/figbridge/"
+}

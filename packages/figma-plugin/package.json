@@ -19,7 +19,7 @@
   "devDependencies": {
     "@figma/plugin-typings": "^1.143.0",
     "esbuild": "^0.28.2",
-    "happy-dom": "^20.0.0"
+    "happy-dom": "^21.0.4"
   },
   "author": "AW Builds",
   "repository": {
